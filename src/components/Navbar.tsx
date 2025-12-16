@@ -110,7 +110,7 @@ export default function Navbar() {
         {/* Get Started */}
         <div className="hidden md:block">
           <Link
-            to="/contact"
+            to="/started"
             className="px-6 py-2 rounded-full border border-white text-white font-medium
             hover:bg-white hover:text-[#0B2E33]
             shadow-[0_0_20px_rgba(255,255,255,0.15)]
