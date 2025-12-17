@@ -9,6 +9,15 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
 import Get_started from "./pages/Get_started";
+import Web from "./components/Service/Web";
+import Mobile from "./components/Service/Mobile";
+import Design from "./components/Service/Design";
+import Branding from "./components/Service/Branding";
+import Marketing from "./components/Service/Marketing";
+import Social from "./components/Service/Social";
+import Ecommerce from "./components/Service/Ecommerce";
+import CMS from "./components/Service/CMS";
+
 
 function App() {
   return (
@@ -20,13 +29,21 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
+        <Route path="/service" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/started" element={<Get_started />} />
         <Route path="*" element={<Not_found />} />
-      </Routes>
 
-      {/* Footer har page par */}
+        <Route path="/web" element={<Web />} />
+        <Route path="/mobile" element={<Mobile />} />
+        <Route path="/design" element={<Design />} />
+        <Route path="/branding" element={<Branding />} />
+        <Route path="/social" element={<Social />} />
+        <Route path="/marketing" element={<Marketing />} />
+        <Route path="/ecommerce" element={<Ecommerce />} />
+        <Route path="/cms" element={<CMS />} />
+
+      </Routes>
       <Footer />
     </>
   );
