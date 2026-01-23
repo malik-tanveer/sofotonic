@@ -3,76 +3,71 @@ import { Link } from "react-router-dom";
 
 const CTA = () => {
   return (
-    <section className="relative py-32 overflow-hidden bg-[#0B2E33]">
-      {/* Premium Background Image + Enhanced Glow */}
+    <section className="relative py-28 bg-[#0B2E33] overflow-hidden">
+      {/* Background */}
       <div className="absolute inset-0 -z-10">
         <img
-          src="https://thumbs.dreamstime.com/b/abstract-teal-data-wave-digital-tech-technology-background-future-innovation-ai-big-cyber-security-sci-fi-concept-stunning-388960446.jpg"
-          alt="Abstract teal glow background"
-          className="w-full h-full object-cover opacity-20"
+          src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600"
+          alt="Tech background"
+          className="w-full h-full object-cover opacity-15"
         />
-        <div className="absolute inset-0 bg-[#0B2E33]/60" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-cyan-400/20 blur-[220px] rounded-full" />
+        <div className="absolute inset-0 bg-[#0B2E33]/80" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6 text-center">
         {/* Heading */}
         <motion.h2
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9 }}
-          className="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-10"
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          Ready to Transform Your
+          Let’s Build Something
           <br />
-          <span className="text-cyan-400 drop-shadow-[0_0_40px_rgba(56,189,248,0.9)]">
-            Digital Presence?
-          </span>
+          <span className="text-yellow-400">Powerful Together</span>
         </motion.h2>
 
-        {/* Description */}
+        {/* Text */}
         <motion.p
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-16"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto mb-14"
         >
-          At <span className="text-white font-bold">Sofotonic</span>, we create complete digital ecosystems —
-          from <span className="text-cyan-300 font-semibold">Web & App Development</span> to{" "}
-          <span className="text-cyan-300 font-semibold">Branding, SEO & Marketing</span>.
-          Let's build something extraordinary together.
+          We help brands grow with modern websites, mobile apps, SEO and
+          digital marketing that actually converts.
         </motion.p>
 
         {/* Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.4 }}
-          className="flex flex-col sm:flex-row gap-8 justify-center items-center"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="flex flex-col sm:flex-row gap-6 justify-center items-center"
         >
+          {/* Primary CTA */}
           <Link
             to="/contact"
-            className="group relative px-12 py-6 rounded-full bg-cyan-400 text-[#0B2E33] font-bold text-xl
-                       overflow-hidden transition-all duration-700
-                       shadow-[0_0_60px_rgba(56,189,248,0.7)]
-                       hover:shadow-[0_0_90px_rgba(56,189,248,1)] hover:scale-110"
+            className="px-10 py-5 rounded-full bg-yellow-400 text-[#0B2E33]
+                       font-semibold text-lg
+                       transition-all duration-300
+                       hover:bg-yellow-300 hover:scale-[1.05]"
           >
-            <span className="relative z-10">Start Your Project Today</span>
-            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-30 transition-opacity duration-700" />
+            Start Your Project
           </Link>
 
+          {/* Secondary CTA */}
           <Link
             to="/services"
-            className="px-12 py-6 rounded-full border-2 border-cyan-400/60 text-cyan-400 font-bold text-xl
-                       backdrop-blur-sm bg-white/5
-                       transition-all duration-700 hover:bg-cyan-400 hover:text-[#0B2E33]
-                       shadow-[0_0_40px_rgba(56,189,248,0.4)]
-                       hover:shadow-[0_0_70px_rgba(56,189,248,0.8)] hover:scale-110"
+            className="px-10 py-5 rounded-full border border-yellow-400/60
+                       text-yellow-400 font-semibold text-lg
+                       transition-all duration-300
+                       hover:bg-yellow-400 hover:text-[#0B2E33]"
           >
-            Explore Our Services
+            View Our Services
           </Link>
         </motion.div>
 
@@ -81,10 +76,10 @@ const CTA = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.9, delay: 0.6 }}
-          className="mt-16 text-lg text-gray-400"
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-12 text-sm text-gray-400"
         >
-          Trusted by startups, scale-ups & established businesses worldwide
+          Trusted by startups & growing businesses worldwide
         </motion.p>
       </div>
     </section>

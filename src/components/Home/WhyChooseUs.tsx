@@ -4,54 +4,49 @@ import { Code, Palette, Megaphone, TrendingUp, Users, Shield } from "lucide-reac
 const points = [
   {
     icon: Code,
-    title: "Beyond Just Coding",
-    desc: "We don’t just write code. We build scalable, secure, and performance-driven digital products tailored to your business goals.",
+    title: "Modern & Scalable Development",
+    desc: "We build fast, secure, and scalable web & mobile applications tailored to your business goals.",
   },
   {
     icon: Palette,
     title: "Design That Converts",
-    desc: "From UI/UX to full branding systems, our designs are crafted to build trust, improve usability, and drive conversions.",
+    desc: "Our UI/UX and branding solutions are designed to convert users, build trust, and create memorable experiences.",
   },
   {
     icon: Megaphone,
-    title: "Marketing & Growth",
-    desc: "We help your brand grow with SEO, digital marketing, and social media strategies that bring real, measurable results.",
+    title: "Growth-Focused Marketing",
+    desc: "We help your brand grow with SEO, digital marketing, and AI-driven strategies that bring measurable results.",
   },
   {
     icon: TrendingUp,
-    title: "Business-Oriented Approach",
-    desc: "Every decision we make is aligned with your business objectives, ROI, and long-term growth — not just visuals.",
+    title: "Business-First Thinking",
+    desc: "Every decision is aligned with your business goals, ROI, and long-term growth — not just visuals.",
   },
   {
     icon: Users,
-    title: "Dedicated Partnership",
-    desc: "We work as your extended team, offering transparency, communication, and long-term support at every stage.",
+    title: "Reliable Partnership",
+    desc: "We work as your extended team, offering transparency, communication, and long-term support.",
   },
   {
     icon: Shield,
-    title: "Reliable & Secure",
-    desc: "Security, performance, and reliability are built into everything we deliver — from websites to enterprise solutions.",
+    title: "Quality & Security",
+    desc: "Security, performance, and reliability are built into everything we deliver, from websites to enterprise solutions.",
   },
 ];
 
 const WhyChooseUs = () => {
   return (
     <section className="relative py-28 bg-[#0B2E33] overflow-hidden">
-      {/* Background Image + Glow */}
+      {/* Subtle background glow */}
       <div className="absolute inset-0 -z-10">
-        <img
-          src="https://thumbs.dreamstime.com/b/abstract-teal-data-wave-digital-tech-technology-background-future-innovation-ai-big-cyber-security-sci-fi-concept-stunning-388960446.jpg"
-          alt="Abstract teal glow background"
-          className="w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-[#0B2E33]/60" />
+        <div className="absolute inset-0 bg-[#0B2E33]/70" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-cyan-400/15 blur-[200px] rounded-full" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
-        {/* Heading */}
+        {/* Section Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
@@ -65,25 +60,21 @@ const WhyChooseUs = () => {
           </p>
         </motion.div>
 
-        {/* Points Grid - Now 3 columns on large screens */}
+        {/* Points Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
           {points.map((item, index) => {
             const Icon = item.icon;
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: index * 0.1 }}
-                whileHover={{ y: -10, scale: 1.03 }}
                 className="group relative rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-md
                            hover:border-cyan-400/50 transition-all duration-500
-                           hover:shadow-[0_0_60px_rgba(56,189,248,0.4)]"
+                           hover:shadow-[0_0_60px_rgba(56,189,248,0.3)]"
               >
-                {/* Hover Glow Background */}
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-cyan-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
                 {/* Icon */}
                 <div className="mb-6 w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center
                                 group-hover:bg-cyan-400 group-hover:scale-110 transition-all duration-500">
@@ -96,12 +87,7 @@ const WhyChooseUs = () => {
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-300 leading-relaxed">
-                  {item.desc}
-                </p>
-
-                {/* Bottom Glow Line */}
-                <div className="absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-cyan-400 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-700" />
+                <p className="text-gray-300 leading-relaxed">{item.desc}</p>
               </motion.div>
             );
           })}
