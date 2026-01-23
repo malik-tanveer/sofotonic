@@ -187,14 +187,6 @@ export default function Navbar() {
                         transition={{ duration: 0.3 }}
                         className="ml-4 mt-2 flex flex-col gap-3 overflow-hidden"
                       >
-                        {/* All Services */}
-                        <Link
-                          to="/services"
-                          onClick={() => setMobileOpen(false)}
-                          className="text-white font-semibold py-2 border-b border-white/10 pb-3"
-                        >
-                          ← All Services
-                        </Link>
 
                         {/* Individual Services - Direct URLs */}
                         {services.map((service) => (
