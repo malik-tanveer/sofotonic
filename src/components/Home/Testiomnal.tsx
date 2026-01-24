@@ -28,8 +28,8 @@ const testimonials = [
     image: "https://randomuser.me/api/portraits/men/56.jpg",
   },
 ];
+const StarRating = ({ rating }: { rating: number }) => {
 
-const StarRating = ({ rating }) => {
   return (
     <div className="flex justify-center gap-1">
       {[...Array(5)].map((_, i) => (
@@ -121,7 +121,7 @@ const Testimonials = () => {
           </AnimatePresence>
 
           {/* Arrows */}
-          <button
+          {/* <button
             onClick={prev}
             className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-16
                        p-3 rounded-full bg-white/5 border border-white/10
@@ -137,7 +137,7 @@ const Testimonials = () => {
                        hover:bg-white/10 transition"
           >
             <ChevronRight className="text-cyan-400 w-7 h-7" />
-          </button>
+          </button> */}
         </div>
 
         {/* Dots */}

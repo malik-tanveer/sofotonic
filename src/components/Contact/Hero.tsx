@@ -41,8 +41,12 @@ const Hero = () => {
         >
           <button
             onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
-            className="px-8 py-3 md:px-10 md:py-4 rounded-full bg-cyan-400 text-[#0B2E33] font-bold text-base md:text-lg hover:bg-cyan-300 hover:shadow-[0_0_40px_rgba(56,189,248,0.6)] transition-all duration-500"
-          >
+className="px-10 py-5 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
+                       transition-all duration-300
+                       hover:scale-105 transition-all duration-500
+                       hover:shadow-[0_0_90px_rgba(56,189,248,1)]
+                       hover:bg-cyan-400"          >
             Send us a Message
           </button>
         </motion.div>

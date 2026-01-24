@@ -76,14 +76,14 @@ const Hero = () => {
 
           <Link
             to="/services"
-            className="px-8 py-4 rounded-full
-                       border border-cyan-400/60 text-cyan-400 font-semibold
-                       backdrop-blur-sm bg-white/5
-                       hover:bg-cyan-400/10 hover:border-cyan-400 hover:scale-105
-                       transition-all duration-300 shadow-[0_0_30px_rgba(56,189,248,0.3)]"
+            className="px-8 py-4 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
+                       transition-all duration-300
+                       hover:bg-cyan-400"
           >
             View Services
           </Link>
+          
         </motion.div>
       </div>
 

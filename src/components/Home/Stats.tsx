@@ -1,7 +1,6 @@
-import { motion, useInView, useMotionValue, useTransform, animate } from "framer-motion";
+import { motion, useInView, useMotionValue, animate } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
-// Updated stats
 const stats = [
   { value: 12, label: "Projects Completed", suffix: "+" },
   { value: 8, label: "Happy Clients", suffix: "+" },

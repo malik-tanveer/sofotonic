@@ -8,11 +8,11 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Services from "./pages/Services";
+
 import Get_started from "./pages/Get_started";
 import Web from "./components/Service/Web";
 import Mobile from "./components/Service/Mobile";
-import Design from "./components/Service/Design";
-import Branding from "./components/Service/Branding";
+import DesignBranding from "./components/Service/DesignBranding";
 import Marketing from "./components/Service/Marketing";
 import Social from "./components/Service/Social";
 import Ecommerce from "./components/Service/Ecommerce";
@@ -29,19 +29,19 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/service" element={<Services />} />
+        <Route path="/services" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/started" element={<Get_started />} />
         <Route path="*" element={<Not_found />} />
 
-        <Route path="/web" element={<Web />} />
-        <Route path="/mobile" element={<Mobile />} />
-        <Route path="/design" element={<Design />} />
-        <Route path="/branding" element={<Branding />} />
-        <Route path="/social" element={<Social />} />
-        <Route path="/marketing" element={<Marketing />} />
-        <Route path="/ecommerce" element={<Ecommerce />} />
-        <Route path="/cms" element={<CMS />} />
+        <Route path="/services/web-development" element={<Web />} />
+        <Route path="/services/mobile-app-development" element={<Mobile />} />
+        <Route path="/services/branding-design" element={<DesignBranding />} />
+        <Route path="/services/social-media-management" element={<Social />} />
+        <Route path="/services/digital-marketing-seo" element={<Marketing />} />
+        <Route path="/services/ecommerce-solutions" element={<Ecommerce />} />
+        <Route path="/services/wordpress-shopify" element={<CMS />} />
+
 
       </Routes>
       <Footer />

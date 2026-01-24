@@ -4,14 +4,13 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, ChevronDown, ChevronUp } from "lucide-react";
 
 const services = [
-  { name: "Website Development", slug: "web" },
-  { name: "Mobile App Development", slug: "mobile" },
-  { name: "UI / UX Design", slug: "design" },
-  { name: "Graphic Design & Branding", slug: "branding" },
-  { name: "Social Media Management", slug: "social" },
-  { name: "Digital Marketing & SEO", slug: "marketing" },
-  { name: "E-commerce Solutions", slug: "ecommerce" },
-  { name: "WordPress & Shopify", slug: "cms" },
+  { name: "Website Development", slug: "services/web-development" },
+  { name: "Mobile App Development", slug: "services/mobile-app-development" },
+  { name: "Graphic Design & Branding", slug: "services/branding-design" },
+  { name: "Social Media Management", slug: "services/social-media-management" },
+  { name: "Digital Marketing & SEO", slug: "services/digital-marketing-seo" },
+  { name: "E-commerce Solutions", slug: "services/ecommerce-solutions" },
+  { name: "WordPress & Shopify", slug: "services/wordpress-shopify" },
 ];
 
 export default function Navbar() {
@@ -32,10 +31,12 @@ export default function Navbar() {
   };
 
   const navLinkBase = "relative px-4 py-2 text-white font-medium transition-all duration-300";
-  const activeStyle = "bg-white/10 rounded-lg shadow-[0_0_20px_rgba(255,255,255,0.15)]";
+  const activeStyle = "bg-white/10 rounded-lg ";
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 bg-[#0B2E33]/95 backdrop-blur-lg border-b border-white/10">
+<nav className="fixed top-0 left-0 w-full z-50
+bg-[#0B2E33]/95 backdrop-blur-lg
+border-b border-white/10">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* Logo */}
@@ -77,7 +78,7 @@ export default function Navbar() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.3 }}
-                  className="absolute top-12 left-1/2 -translate-x-1/2 w-80 bg-[#0F3A40]/95 backdrop-blur-md border border-white/10 rounded-2xl p-4 shadow-2xl"
+                  className="absolute top-12 left-1/2 -translate-x-1/2 w-80 bg-[#0F3A40]/95 backdrop-blur-md border border-white/10 rounded-2xl p-4"
                 >
                   {/* Individual Services - Direct Clean URLs */}
                   {services.map((service) => (
@@ -106,124 +107,192 @@ export default function Navbar() {
         <div className="hidden lg:block">
           <Link
             to="/started"
-            className="px-8 py-3 rounded-full bg-cyan-400 text-[#0B2E33] font-bold hover:bg-cyan-300 hover:shadow-[0_0_40px_rgba(56,189,248,0.8)] transition-all duration-500"
+            className="px-8 py-3 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
+                       transition-all duration-300
+                       hover:bg-cyan-400"
           >
             Get Started
           </Link>
         </div>
 
         {/* Mobile Hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-white"
-        >
-          {mobileOpen ? <X size={32} /> : <Menu size={32} />}
-        </button>
+       <button
+        onClick={() => setMobileOpen(!mobileOpen)}
+         className="lg:hidden relative z-[60] text-white
+             transition-all duration-300
+             hover:scale-110
+             hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.9)]">
+              {mobileOpen ? (
+                <X size={32} className="transition-transform duration-300 rotate-90"/>
+              ) : (
+              <Menu
+              size={32} className="transition-transform duration-300"/>
+              )}
+              </button>
+
+
       </div>
 
       {/* Mobile Sidebar */}
       <AnimatePresence>
-        {mobileOpen && (
-          <>
-            {/* Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-[#0B2E33]/95 backdrop-blur-sm z-40 lg:hidden"
-            />
+  {mobileOpen && (
+    <>
+      {/* Overlay */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.3 }}
+        onClick={() => setMobileOpen(false)}
+        className="
+          fixed inset-0
+          h-[100dvh]
+          bg-[#0B2E33]/90
+          backdrop-blur-sm
+          z-40
+          lg:hidden
+        "
+      />
 
-            {/* Sidebar */}
-            <motion.div
-              initial={{ x: "-100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "-100%" }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className="fixed top-0 left-0 h-full w-80 bg-[#0B2E33] backdrop-blur-xl border-r border-white/10 z-50 p-8 lg:hidden shadow-2xl"
+      {/* Sidebar */}
+<motion.div
+  initial={{ x: "-100%" }}
+  animate={{ x: 0 }}
+  exit={{ x: "-100%" }}
+  transition={{ duration: 0.4, ease: "easeInOut" }}
+  className="
+    fixed inset-y-0 left-0
+    w-[85vw] max-w-[320px]
+    h-[100dvh]
+    bg-[#0B2E33]/98
+    backdrop-blur-xl
+    border-r border-cyan-400/20
+    z-50
+    px-6
+    pt-6
+    pb-8
+    lg:hidden
+    overflow-y-auto
+    
+  "
+>
+
+        {/* Header */}
+        <div className="flex items-center justify-between mb-12 mt-4">
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-3"
+          >
+            <img src="/logo1.png" alt="Sofotonic" className="w-12 h-12" />
+            <span className="text-white font-bold text-2xl">
+              Sofotonic
+            </span>
+          </Link>
+
+          {/* Close Button */}
+        </div>
+
+        {/* Links */}
+        <div className="flex flex-col gap-6 text-lg">
+          <Link
+            to="/"
+            onClick={() => setMobileOpen(false)}
+            className={`py-3 ${
+              isActive("/") ? "text-cyan-400 font-bold" : "text-gray-300"
+            } hover:text-white transition`}
+          >
+            Home
+          </Link>
+
+          <Link
+            to="/about"
+            onClick={() => setMobileOpen(false)}
+            className={`py-3 ${
+              isActive("/about") ? "text-cyan-400 font-bold" : "text-gray-300"
+            } hover:text-white transition`}
+          >
+            About
+          </Link>
+
+          {/* Services Dropdown */}
+          <div>
+            <button
+              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+              className="w-full flex items-center justify-between py-3 text-left text-gray-300 hover:text-white transition"
             >
-              <div className="flex items-center justify-between mb-12 mt-6">
-                <Link to="/" onClick={() => setMobileOpen(false)} className="flex items-center gap-3">
-                  <img src="/logo1.png" alt="Sofotonic" className="w-12 h-12" />
-                  <span className="text-white font-bold text-2xl">Sofotonic</span>
-                </Link>
-              </div>
+              <span
+                className={
+                  isActive("/services") ||
+                  services.some(
+                    (s) => location.pathname === `/${s.slug}`
+                  )
+                    ? "text-cyan-400 font-bold"
+                    : ""
+                }
+              >
+                Services
+              </span>
+              {mobileServicesOpen ? (
+                <ChevronUp size={20} />
+              ) : (
+                <ChevronDown size={20} />
+              )}
+            </button>
 
-              <div className="flex flex-col gap-6 text-lg">
-                <Link
-                  to="/"
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-3 ${isActive("/") ? "text-cyan-400 font-bold" : "text-gray-300"} hover:text-white transition`}
+            <AnimatePresence>
+              {mobileServicesOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3 }}
+                  className="ml-4 mt-2 flex flex-col gap-3 overflow-hidden"
                 >
-                  Home
-                </Link>
+                  {services.map((service) => (
+                    <Link
+                      key={service.slug}
+                      to={`/${service.slug}`}
+                      onClick={() => setMobileOpen(false)}
+                      className="text-gray-400 hover:text-cyan-300 py-2 transition"
+                    >
+                      {service.name}
+                    </Link>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
 
-                <Link
-                  to="/about"
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-3 ${isActive("/about") ? "text-cyan-400 font-bold" : "text-gray-300"} hover:text-white transition`}
-                >
-                  About
-                </Link>
+          <Link
+            to="/contact"
+            onClicwk={() => setMobileOpen(false)}
+            className={`py-3 ${
+              isActive("/contact")
+                ? "text-cyan-400 font-bold"
+                : "text-gray-300"
+            } hover:text-white transition`}
+          >
+            Contact
+          </Link>
 
-                {/* Mobile Services Expandable */}
-                <div>
-                  <button
-                    onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-                    className="w-full flex items-center justify-between py-3 text-left text-gray-300 hover:text-white transition"
-                  >
-                    <span className={isActive("/services") || services.some(s => location.pathname === `/${s.slug}`) ? "text-cyan-400 font-bold" : ""}>
-                      Services
-                    </span>
-                    {mobileServicesOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
-                  </button>
+          {/* CTA */}
+          <Link
+            to="/started"
+            className="px-8 py-3 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
+                       transition-all duration-300
+                       hover:bg-cyan-400"
+          >
+            Get Started
+          </Link>
+        </div>
+      </motion.div>
+    </>
+  )}
+</AnimatePresence>
 
-                  <AnimatePresence>
-                    {mobileServicesOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="ml-4 mt-2 flex flex-col gap-3 overflow-hidden"
-                      >
-
-                        {/* Individual Services - Direct URLs */}
-                        {services.map((service) => (
-                          <Link
-                            key={service.slug}
-                            to={`/${service.slug}`}
-                            onClick={() => setMobileOpen(false)}
-                            className="text-gray-400 hover:text-cyan-300 py-2 transition"
-                          >
-                            {service.name}
-                          </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                <Link
-                  to="/contact"
-                  onClick={() => setMobileOpen(false)}
-                  className={`py-3 ${isActive("/contact") ? "text-cyan-400 font-bold" : "text-gray-300"} hover:text-white transition`}
-                >
-                  Contact
-                </Link>
-
-                <Link
-                  to="/started"
-                  onClick={() => setMobileOpen(false)}
-                  className="mt-8 px-8 py-4 rounded-full bg-cyan-400 text-[#0B2E33] font-bold text-center hover:bg-cyan-300 hover:shadow-[0_0_40px_rgba(56,189,248,0.8)] transition-all duration-500"
-                >
-                  Get Started
-                </Link>
-              </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
     </nav>
   );
 }

@@ -69,19 +69,25 @@ const AboutHero = () => {
             <span className="relative z-10">Explore Our Services</span>
             <div className="absolute inset-0 bg-white/30 opacity-0 group-hover:opacity-100 transition duration-500" />
           </Link>
-
-          <Link
+<Link
             to="/contact"
+            className="px-10 py-5 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
+                       transition-all duration-300
+                       hover:scale-105 transition-all duration-500
+                       hover:shadow-[0_0_90px_rgba(56,189,248,1)]
+                       hover:bg-cyan-400"
+          >
+          Contact Us →
+          </Link>
+          {/* <Link
             className="px-10 py-5 rounded-full 
               border-2 border-cyan-400 
               text-cyan-400 font-semibold text-lg
               bg-white/5 backdrop-blur-md
               hover:bg-cyan-400 hover:text-[#0B2E33]
-              hover:shadow-[0_0_90px_rgba(56,189,248,1)]
-              hover:scale-105 transition-all duration-500"
           >
-            Contact Us →
-          </Link>
+          </Link> */}
         </motion.div>
       </div>
     </section>

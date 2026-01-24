@@ -25,7 +25,7 @@ const CTA = () => {
         >
           Let’s Build Something
           <br />
-          <span className="text-yellow-400">Powerful Together</span>
+          <span className="text-cyan-400">Powerful Together</span>
         </motion.h2>
 
         {/* Text */}
@@ -51,10 +51,10 @@ const CTA = () => {
           {/* Primary CTA */}
           <Link
             to="/contact"
-            className="px-10 py-5 rounded-full bg-yellow-400 text-[#0B2E33]
+            className="px-10 py-5 rounded-full bg-cyan-400
                        font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-yellow-300 hover:scale-[1.05]"
+                       hover:bg-syan-300 "
           >
             Start Your Project
           </Link>
@@ -62,10 +62,10 @@ const CTA = () => {
           {/* Secondary CTA */}
           <Link
             to="/services"
-            className="px-10 py-5 rounded-full border border-yellow-400/60
-                       text-yellow-400 font-semibold text-lg
+            className="px-10 py-5 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-yellow-400 hover:text-[#0B2E33]"
+                       hover:bg-cyan-400 "
           >
             View Our Services
           </Link>

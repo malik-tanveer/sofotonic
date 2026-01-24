@@ -1,20 +1,42 @@
 import { Link } from "react-router-dom";
 
 const services = [
-  { name: "Website Development", path: "/web" },
-  { name: "Mobile App Development", path: "/mobile" },
-  { name: "UI / UX Design", path: "/design" },
-  { name: "Graphic Design & Branding", path: "/branding" },
-  { name: "Social Media Management", path: "/social" },
-  { name: "Digital Marketing & SEO", path: "/marketing" },
-  { name: "E-commerce Solutions", path: "/ecommerce" },
-  { name: "WordPress & Shopify", path: "/cms" },
+  {
+    name: "Website Development",
+    path: "/services/web-development",
+  },
+  {
+    name: "Mobile App Development",
+    path: "/services/mobile-app-development",
+  },
+  {
+    name: "Graphic Design & Branding",
+    path: "/services/branding-design",
+  },
+  {
+    name: "Social Media Management",
+    path: "/services/social-media-management",
+  },
+  {
+    name: "Digital Marketing & SEO",
+    path: "/services/digital-marketing-seo",
+  },
+  {
+    name: "E-commerce Solutions",
+    path: "/services/ecommerce-solutions",
+  },
+  {
+    name: "WordPress & Shopify",
+    path: "/services/wordpress-shopify",
+  },
+
 ];
+
 
 const quickLinks = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
-  { name: "All Services", path: "/service" },
+  { name: "All Services", path: "/services" },
   { name: "Contact", path: "/contact" },
 ];
 
@@ -90,20 +112,22 @@ export default function Footer() {
               <span className="text-white">Email:</span>
               <br />
               <a href="mailto:hello@sofotonic.com" className="hover:text-cyan-300 transition">
-                hello@sofotonic.com
+                sofotonic123@gmail.com
               </a>
             </li>
             <li>
               <span className="text-white">Phone:</span>
               <br />
               <a href="tel:+923000000000" className="hover:text-cyan-300 transition">
+                +92 300 0000000 
+              <br />
                 +92 300 0000000
               </a>
             </li>
             <li>
               <span className="text-white">Location:</span>
               <br />
-              Pakistan
+              Karachi Pakistan
             </li>
           </ul>
         </div>

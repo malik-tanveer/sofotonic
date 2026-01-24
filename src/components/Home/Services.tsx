@@ -1,12 +1,5 @@
 import { motion } from "framer-motion";
-import {
-  Code2,
-  Smartphone,
-  Palette,
-  Globe,
-  Megaphone,
-  ShoppingCart,
-} from "lucide-react";
+import { Code2, Smartphone, Globe, Megaphone, ShoppingCart } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const services = [
@@ -14,44 +7,37 @@ const services = [
     title: "Website Development",
     desc: "High-performance, scalable, and secure websites built with modern technologies to grow your business online.",
     icon: Code2,
-    slug: "web",
+    slug: "services/web-development", 
     skills: ["React", "Next.js", "Node.js", "Tailwind"],
   },
   {
     title: "Mobile App Development",
     desc: "Cross-platform and native mobile apps with smooth UX and powerful performance.",
     icon: Smartphone,
-    slug: "mobile",
+    slug: "services/mobile-app-development",
     skills: ["React Native", "Flutter", "Android", "iOS"],
-  },
-  {
-    title: "UI / UX Design",
-    desc: "User-centered, conversion-focused designs crafted for clarity and engagement.",
-    icon: Palette,
-    slug: "design",
-    skills: ["Figma", "Wireframes", "Prototypes", "UX Research"],
   },
   {
     title: "Branding & Graphics",
     desc: "Complete brand identity systems that build recognition, trust, and authority.",
     icon: Globe,
-    slug: "branding",
+    slug: "services/branding-design",
     skills: ["Logo Design", "Brand Kit", "Social Media", "Guidelines"],
   },
   {
     title: "Digital Marketing & SEO",
     desc: "Data-driven marketing strategies to increase visibility, traffic, and conversions.",
     icon: Megaphone,
-    slug: "marketing",
+    slug: "services/digital-marketing-seo",
     skills: ["SEO", "Google Ads", "Content", "Analytics"],
   },
   {
     title: "Ecommerce Solutions",
     desc: "High-converting ecommerce stores optimized for speed, UX, and growth.",
     icon: ShoppingCart,
-    slug: "ecommerce",
+    slug: "services/ecommerce-solutions",
     skills: ["Shopify", "WooCommerce", "Payments", "Optimization"],
-  },
+  }
 ];
 
 const Services = () => {
@@ -94,8 +80,7 @@ const Services = () => {
         </div>
 
         {/* Services Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
-          {services.map((service, index) => {
+<div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 justify-items-center">          {services.map((service, index) => {
             const Icon = service.icon;
 
             return (
@@ -169,12 +154,13 @@ const Services = () => {
 
         {/* View All Services Button */}
         <div className="mt-28 text-center">
+
           <Link
-            to="/service"
-            className="inline-flex items-center justify-center px-12 py-5
-                       rounded-full bg-cyan-400 text-[#0B2E33]
-                       font-bold text-xl hover:bg-cyan-300 transition-all
-                       shadow-[0_0_40px_rgba(56,189,248,0.6)]"
+            to="/services"
+            className="px-12 py-5 rounded-full border border-cyan-400/60
+                       text-white hover:text-black font-semibold text-lg
+                       transition-all duration-300
+                       hover:bg-cyan-400"
           >
             View All Services
           </Link>
