@@ -1,5 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, ChevronLeft, ChevronRight, Quote } from "lucide-react";
+import { Star,
+  //  ChevronLeft, ChevronRight,
+    Quote } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const testimonials = [
@@ -58,10 +60,10 @@ const Testimonials = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const prev = () =>
-    setIndex((i) => (i === 0 ? testimonials.length - 1 : i - 1));
-  const next = () =>
-    setIndex((i) => (i === testimonials.length - 1 ? 0 : i + 1));
+  // const prev = () =>
+  //   setIndex((i) => (i === 0 ? testimonials.length - 1 : i - 1));
+  // const next = () =>
+  //   setIndex((i) => (i === testimonials.length - 1 ? 0 : i + 1));
 
   return (
     <section className="relative bg-[#0B2E33] py-28 text-white overflow-hidden">

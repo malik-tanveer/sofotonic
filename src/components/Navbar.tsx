@@ -267,7 +267,7 @@ border-b border-white/10">
 
           <Link
             to="/contact"
-            onClicwk={() => setMobileOpen(false)}
+            onClick={() => setMobileOpen(false)}
             className={`py-3 ${
               isActive("/contact")
                 ? "text-cyan-400 font-bold"
