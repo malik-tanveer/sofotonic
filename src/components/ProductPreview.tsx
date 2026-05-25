@@ -1,4 +1,5 @@
-import { BarChart3, Building2, Lock, Newspaper, QrCode, Receipt } from "lucide-react";
+// import { BarChart3, Building2, Lock, Newspaper, QrCode, Receipt } from "lucide-react";
+import { BarChart3, Newspaper, Receipt } from "lucide-react";
 
 interface ProductPreviewProps {
   slug: string;
