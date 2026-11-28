@@ -1,52 +1,88 @@
-import { Routes, Route } from "react-router-dom";
-
+import { Suspense } from "react";
+import { Outlet, Route, Routes } from "react-router-dom";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
-import Not_found from "./pages/Not_found"
+import ScrollToTop from "./components/ScrollToTop";
+import { LoadingState } from "./components/LoadingState";
+import AdminGuard from "./components/admin/AdminGuard";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Contact from "./pages/Contact";
 import Services from "./pages/Services";
-
-import Get_started from "./pages/Get_started";
-import Web from "./components/Service/Web";
-import Mobile from "./components/Service/Mobile";
-import DesignBranding from "./components/Service/DesignBranding";
-import Marketing from "./components/Service/Marketing";
-import Social from "./components/Service/Social";
-import Ecommerce from "./components/Service/Ecommerce";
-import CMS from "./components/Service/CMS";
+import ServiceDetail from "./pages/ServiceDetail";
 import Projects from "./pages/Projects";
+import ProjectDetail from "./pages/ProjectDetail";
+import Contact from "./pages/Contact";
+import GetStarted from "./pages/GetStarted";
+import Help from "./pages/Help";
+import LegalPage from "./pages/LegalPage";
+import NotFound from "./pages/NotFound";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import AdminInquiries from "./pages/admin/AdminInquiries";
+import AdminProjects from "./pages/admin/AdminProjects";
+import AdminProjectForm from "./pages/admin/AdminProjectForm";
+import AdminServices from "./pages/admin/AdminServices";
+import AdminServiceForm from "./pages/admin/AdminServiceForm";
+import AdminFooter from "./pages/admin/AdminFooter";
 
+function PublicLayout() {
+  return (
+    <div className="min-h-screen flex flex-col theme-bg theme-text transition-colors duration-200">
+      <Navbar />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <Footer />
+    </div>
+  );
+}
 
 function App() {
   return (
-    <>
-      <Navbar />
+    <MotionConfig reducedMotion="user">
+      <ScrollToTop />
+      <Suspense fallback={<LoadingState />}>
+        <Routes>
+          {/* Admin Routes (independent dashboard layout) */}
+          <Route path="/admin/login" element={<AdminLogin />} />
+          <Route element={<AdminGuard />}>
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/inquiries" element={<AdminInquiries />} />
+            <Route path="/admin/projects" element={<AdminProjects />} />
+            <Route path="/admin/projects/new" element={<AdminProjectForm />} />
+            <Route path="/admin/projects/edit/:id" element={<AdminProjectForm />} />
+            <Route path="/admin/services" element={<AdminServices />} />
+            <Route path="/admin/services/new" element={<AdminServiceForm />} />
+            <Route path="/admin/services/edit/:id" element={<AdminServiceForm />} />
+            <Route path="/admin/footer" element={<AdminFooter />} />
+          </Route>
 
-      {/* Pages */}
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/services" element={<Services />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/started" element={<Get_started />} />
-        <Route path="*" element={<Not_found />} />
+          {/* Public Website Routes */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
 
-        <Route path="/services/web-development" element={<Web />} />
-        <Route path="/services/mobile-app-development" element={<Mobile />} />
-        <Route path="/services/branding-design" element={<DesignBranding />} />
-        <Route path="/services/social-media-management" element={<Social />} />
-        <Route path="/services/digital-marketing-seo" element={<Marketing />} />
-        <Route path="/services/ecommerce-solutions" element={<Ecommerce />} />
-        <Route path="/services/wordpress-shopify" element={<CMS />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
 
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
 
-      </Routes>
-      <Footer />
-    </>
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/started" element={<GetStarted />} />
+            <Route path="/help" element={<Help />} />
+
+            <Route path="/privacy-policy" element={<LegalPage type="privacy" />} />
+            <Route path="/terms-and-conditions" element={<LegalPage type="terms" />} />
+            <Route path="/cookie-policy" element={<LegalPage type="cookies" />} />
+            <Route path="/disclaimer" element={<LegalPage type="disclaimer" />} />
+
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </MotionConfig>
   );
 }
 

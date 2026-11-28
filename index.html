@@ -2,61 +2,61 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-
-    <link rel="icon" type="image/png" href="/logo1.png" />
-
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Sofotonic | Malik Tanveer Digital Studio</title>
-
+    <title>Sofotonic | From Ideas to Powerful Digital Products</title>
     <meta
       name="description"
-      content="Malik Tanveer builds websites and digital products through Sofotonic, an independent studio for web development, UI/UX, branding, and online business growth."
+      content="Sofotonic is an independent digital studio that builds modern websites, scalable applications, and useful digital products for businesses."
     />
-
     <meta
       name="keywords"
-      content="Sofotonic, web development, IT services, software solutions, UI UX design, branding, website design, modern websites"
+      content="Sofotonic, Tanveer, digital studio, Karachi, web development, mobile app development, UI UX design, custom software, SmartBiz OS, ESTAVO, Sofomsg, Sofotonic Brief"
     />
-
-    <meta name="author" content="Malik Tanveer" />
-
+    <meta name="author" content="Tanveer" />
     <meta name="theme-color" content="#0B2E33" />
+
     <script>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.getItem("sofotonic-theme") === "light" ? "light" : "dark";
-        document.documentElement.classList.toggle(
-          "dark",
-          document.documentElement.dataset.theme === "dark"
-        );
-      } catch {
-        document.documentElement.dataset.theme = "dark";
-        document.documentElement.classList.add("dark");
-      }
+      (function () {
+        try {
+          var stored = localStorage.getItem("sofotonic-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = stored === "light" || stored === "dark" ? stored : prefersDark ? "dark" : "light";
+          document.documentElement.classList.toggle("dark", theme === "dark");
+          document.documentElement.dataset.theme = theme;
+        } catch (e) {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
     </script>
 
-    <meta property="og:title" content="Sofotonic | Malik Tanveer Digital Studio" />
+    <meta property="og:title" content="Sofotonic | From Ideas to Powerful Digital Products" />
     <meta
       property="og:description"
-      content="Explore Malik Tanveer's web development, digital design, and branding services."
+      content="Sofotonic is an independent digital studio that builds modern websites, scalable applications, and useful digital products for businesses."
     />
-    <meta property="og:image" content="/complete_logo.png" />
-    <meta property="og:url" content="https://sofotonic.com" />
+    <meta property="og:image" content="https://sofotonic.com/complete_logo.png" />
+    <meta property="og:url" content="https://sofotonic.com/" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sofotonic" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sofotonic | Web Development by Malik Tanveer" />
+    <meta name="twitter:title" content="Sofotonic | Independent Digital Studio" />
     <meta
       name="twitter:description"
-      content="Independent web development and digital services by Malik Tanveer."
+      content="Websites, applications, and custom digital products built by Sofotonic in Karachi, Pakistan."
     />
-    <meta name="twitter:image" content="/complete_logo.png" />
+    <meta name="twitter:image" content="https://sofotonic.com/complete_logo.png" />
 
-    <link rel="canonical" href="https://sofotonic.com" />
+    <link rel="canonical" href="https://sofotonic.com/" />
   </head>
 
-  <body>
+  <body class="antialiased selection:bg-[#B8E3E9] selection:text-[#0B2E33]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

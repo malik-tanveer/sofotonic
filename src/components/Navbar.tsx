@@ -1,331 +1,534 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
-
-const services = [
-  { name: "Website Development", slug: "services/web-development" },
-  { name: "Mobile App Development", slug: "services/mobile-app-development" },
-  { name: "Graphic Design & Branding", slug: "services/branding-design" },
-  { name: "Social Media Management", slug: "services/social-media-management" },
-  { name: "Digital Marketing & SEO", slug: "services/digital-marketing-seo" },
-  { name: "E-commerce Solutions", slug: "services/ecommerce-solutions" },
-  { name: "WordPress & Shopify", slug: "services/wordpress-shopify" },
-];
+import { ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { PROJECTS, SERVICES } from "../data/siteData";
+import { useTheme } from "../context/useTheme";
 
 export default function Navbar() {
+  const { pathname } = useLocation();
+  const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
-  const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    if (typeof window === "undefined") return "dark";
-    return window.localStorage.getItem("sofotonic-theme") === "light" ? "light" : "dark";
-  });
-  const location = useLocation();
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    document.documentElement.dataset.theme = nextTheme;
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    window.localStorage.setItem("sofotonic-theme", nextTheme);
-  };
-
-  // Active check for root paths and individual service slugs
-  const isActive = (path: string) => {
-    if (path === "/") return location.pathname === "/";
-    if (path === "/about") return location.pathname === "/about";
-    if (path === "/contact") return location.pathname === "/contact";
-    if (path === "/services") return location.pathname === "/services";
-    
-    // Check if current path matches any service slug
-    return services.some(service => location.pathname === `/${service.slug}`);
-  };
-
-  const navLinkBase = "relative px-4 py-2 text-white font-medium transition-all duration-300";
-  const activeStyle = "bg-white/10 rounded-lg ";
+  const [openDropdown, setOpenDropdown] = useState<"services" | "projects" | null>(null);
+  const [mobileSubmenu, setMobileSubmenu] = useState<"services" | "projects" | null>(null);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.dataset.theme = theme;
-      document.documentElement.classList.toggle("dark", theme === "dark");
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  // Lock background scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileOpen) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = prev;
+      };
     }
-  }, [theme]);
+  }, [mobileOpen]);
+
+  const closeMenus = () => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+    setMobileSubmenu(null);
+  };
+
+  const isActive = (path: string) => {
+    if (path === "/") return pathname === "/";
+    return pathname === path || pathname.startsWith(`${path}/`);
+  };
 
   return (
-<nav className="site-navbar fixed top-0 left-0 w-full z-50
-bg-[#0B2E33]/95 backdrop-blur-lg
-border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-3">
-          <img src="/logo1.png" alt="Sofotonic" className="w-10 h-10 md:w-12 md:h-12" />
-          <span className="text-white font-bold text-xl hidden md:block">Sofotonic</span>
-        </Link>
-
-        {/* Desktop Navigation */}
-        <div className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
-          <Link
-            to="/"
-            className={`${navLinkBase} ${isActive("/") ? activeStyle : "hover:text-[#93B1B5]"}`}
-          >
-            Home
-          </Link>
-
-          <Link
-            to="/about"
-            className={`${navLinkBase} ${isActive("/about") ? activeStyle : "hover:text-[#93B1B5]"}`}
-          >
-            About
-          </Link>
-
-          <Link to="/projects" className={`${navLinkBase} ${location.pathname === "/projects" ? activeStyle : "hover:text-[#B8E3E9]"}`}>Projects</Link>
-
-          {/* Desktop Services Dropdown */}
-          <div
-            className="relative"
-            onMouseEnter={() => setDesktopServicesOpen(true)}
-            onMouseLeave={() => setDesktopServicesOpen(false)}
-          >
-            <button className={`${navLinkBase} flex items-center gap-1 hover:text-[#93B1B5]`}>
-              Services
-            </button>
-
-            <AnimatePresence>
-              {desktopServicesOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 10 }}
-                  transition={{ duration: 0.3 }}
-                  className="site-nav-dropdown absolute top-12 left-1/2 -translate-x-1/2 w-80 bg-[#0F3A40]/95 backdrop-blur-md border border-white/10 rounded-2xl p-4"
-                >
-                  {/* Individual Services - Direct Clean URLs */}
-                  {services.map((service) => (
-                    <Link
-                      key={service.slug}
-                      to={`/${service.slug}`}
-                      className="block px-6 py-3 rounded-lg text-gray-200 hover:bg-[#B8E3E9]/20 hover:text-white transition"
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <Link
-            to="/contact"
-            className={`${navLinkBase} ${isActive("/contact") ? activeStyle : "hover:text-[#93B1B5]"}`}
-          >
-            Contact
-          </Link>
-        </div>
-
-        {/* Desktop Get Started */}
-        <div className="hidden lg:flex items-center gap-3">
-          <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="rounded-full border border-[#93B1B5]/40 p-3 text-[#B8E3E9] hover:bg-[#4F7C82]/30 transition">
-            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
-          </button>
-          <Link
-            to="/started"
-            className="px-8 py-3 rounded-full border border-[#B8E3E9]/60
-                       text-white hover:text-black font-semibold text-lg
-                       transition-all duration-300
-                       hover:bg-[#B8E3E9]"
-          >
-            Get Started
-          </Link>
-        </div>
-
-        {/* Mobile Hamburger */}
-       <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="lg:hidden text-[#B8E3E9] mr-3">
-         {theme === "dark" ? <Sun size={22} /> : <Moon size={22} />}
-       </button>
-       <button
-        onClick={() => setMobileOpen(!mobileOpen)}
-         className="lg:hidden relative z-[60] text-white
-             transition-all duration-300
-             hover:scale-110
-             hover:drop-shadow-[0_0_12px_rgba(184,227,233,0.9)]">
-              {mobileOpen ? (
-                <X size={32} className="transition-transform duration-300 rotate-90"/>
-              ) : (
-              <Menu
-              size={32} className="transition-transform duration-300"/>
-              )}
-              </button>
-
-
-      </div>
-
-      {/* Mobile Sidebar */}
-      <AnimatePresence>
-  {mobileOpen && (
     <>
-      {/* Overlay */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        onClick={() => setMobileOpen(false)}
-        className="
-          fixed inset-0
-          h-[100dvh]
-          bg-[#0B2E33]/90
-          backdrop-blur-sm
-          z-40
-          lg:hidden
-        "
-      />
+      <header
+        className={`sticky top-0 z-40 w-full transition-all duration-200 border-b border-[#4F7C82]/25 ${
+          scrolled
+            ? "bg-[#0B2E33]/95 dark:bg-[#06181B]/95 shadow-lg shadow-[#0B2E33]/15 backdrop-blur-md"
+            : "bg-[#0B2E33] dark:bg-[#06181B]"
+        }`}
+      >
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 rounded-md bg-[#B8E3E9] px-3 py-1.5 text-sm font-semibold text-[#0B2E33]"
+        >
+          Skip to main content
+        </a>
 
-      {/* Sidebar */}
-<motion.div
-  initial={{ x: "-100%" }}
-  animate={{ x: 0 }}
-  exit={{ x: "-100%" }}
-  transition={{ duration: 0.4, ease: "easeInOut" }}
-  className="site-nav-drawer
-    fixed inset-y-0 left-0
-    w-[85vw] max-w-[320px]
-    h-[100dvh]
-    bg-[#0B2E33]/98
-    backdrop-blur-xl
-    border-r border-[#B8E3E9]/20
-    z-50
-    px-6
-    pt-6
-    pb-8
-    lg:hidden
-    overflow-y-auto
-    
-  "
->
-
-        {/* Header */}
-        <div className="flex items-center justify-between mb-12 mt-4">
+        <nav
+          aria-label="Main navigation"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4"
+        >
+          {/* Brand Logo */}
           <Link
             to="/"
-            onClick={() => setMobileOpen(false)}
-            className="flex items-center gap-3"
+            onClick={closeMenus}
+            className="flex items-center gap-2.5 shrink-0 group focus:outline-none"
+            aria-label="Sofotonic Home"
           >
-            <img src="/logo1.png" alt="Sofotonic" className="w-12 h-12" />
-            <span className="text-white font-bold text-2xl">
+            <img
+              src="/logo.png"
+              alt="Sofotonic logo"
+              className="w-9 h-9 object-contain transition-transform duration-200 group-hover:scale-105"
+            />
+            <span className="text-xl font-bold tracking-tight text-white">
               Sofotonic
             </span>
           </Link>
 
-          {/* Close Button */}
-        </div>
-
-        {/* Links */}
-        <div className="flex flex-col gap-6 text-lg">
-          <button type="button" onClick={toggleTheme} className="flex items-center gap-3 self-start rounded-full border border-[#93B1B5]/40 px-4 py-2 text-sm text-[#B8E3E9]">
-            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-            Switch to {theme === "dark" ? "light" : "dark"} mode
-          </button>
-          <Link
-            to="/"
-            onClick={() => setMobileOpen(false)}
-            className={`py-3 ${
-              isActive("/") ? "text-[#B8E3E9] font-bold" : "text-gray-300"
-            } hover:text-white transition`}
-          >
-            Home
-          </Link>
-
-          <Link
-            to="/about"
-            onClick={() => setMobileOpen(false)}
-            className={`py-3 ${
-              isActive("/about") ? "text-[#B8E3E9] font-bold" : "text-gray-300"
-            } hover:text-white transition`}
-          >
-            About
-          </Link>
-
-          <Link to="/projects" onClick={() => setMobileOpen(false)} className={`py-3 ${location.pathname === "/projects" ? "text-[#B8E3E9] font-bold" : "text-gray-300"} hover:text-white transition`}>Projects</Link>
-
-          {/* Services Dropdown */}
-          <div>
-            <button
-              onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
-              className="w-full flex items-center justify-between py-3 text-left text-gray-300 hover:text-white transition"
+          {/* Desktop Navigation */}
+          <div className="hidden lg:flex items-center gap-1">
+            <Link
+              to="/"
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive("/")
+                  ? "text-[#B8E3E9] bg-white/10"
+                  : "text-[#E6F4F6]/85 hover:text-white hover:bg-white/5"
+              }`}
             >
-              <span
-                className={
-                  isActive("/services") ||
-                  services.some(
-                    (s) => location.pathname === `/${s.slug}`
-                  )
-                    ? "text-[#B8E3E9] font-bold"
-                    : ""
-                }
+              Home
+            </Link>
+
+            <Link
+              to="/about"
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive("/about")
+                  ? "text-[#B8E3E9] bg-white/10"
+                  : "text-[#E6F4F6]/85 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              About
+            </Link>
+
+            {/* Projects Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown("projects")}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <Link
+                to="/projects"
+                aria-expanded={openDropdown === "projects"}
+                className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive("/projects")
+                    ? "text-[#B8E3E9] bg-white/10"
+                    : "text-[#E6F4F6]/85 hover:text-white hover:bg-white/5"
+                }`}
+              >
+                Projects
+                <ChevronDown
+                  size={15}
+                  className={`transition-transform duration-200 ${
+                    openDropdown === "projects" ? "rotate-180" : ""
+                  }`}
+                />
+              </Link>
+
+              {openDropdown === "projects" && (
+                <div
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest("a")) closeMenus();
+                  }}
+                  className="absolute left-0 top-full pt-2 w-72"
+                >
+                  <div className="rounded-xl bg-[#0B2E33] border border-[#4F7C82]/45 shadow-xl p-2">
+                    <Link
+                      to="/projects"
+                      className="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-[#B8E3E9] hover:bg-white/5"
+                    >
+                      All Projects Overview
+                    </Link>
+                    <div className="my-1 border-t border-[#4F7C82]/25" />
+                    {PROJECTS.map((project) => (
+                      <Link
+                        key={project.slug}
+                        to={project.path}
+                        className={`block px-3 py-2 rounded-lg transition-colors ${
+                          pathname === project.path
+                            ? "bg-[#4F7C82]/30 text-[#B8E3E9]"
+                            : "text-white hover:bg-white/10"
+                        }`}
+                      >
+                        <div className="text-sm font-medium">{project.name}</div>
+                        <div className="text-xs text-[#93B1B5] truncate">
+                          {project.category}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Services Dropdown */}
+            <div
+              className="relative"
+              onMouseEnter={() => setOpenDropdown("services")}
+              onMouseLeave={() => setOpenDropdown(null)}
+            >
+              <Link
+                to="/services"
+                aria-expanded={openDropdown === "services"}
+                className={`inline-flex items-center gap-1 px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  isActive("/services")
+                    ? "text-[#B8E3E9] bg-white/10"
+                    : "text-[#E6F4F6]/85 hover:text-white hover:bg-white/5"
+                }`}
               >
                 Services
-              </span>
-              {mobileServicesOpen ? (
-                <ChevronUp size={20} />
+                <ChevronDown
+                  size={15}
+                  className={`transition-transform duration-200 ${
+                    openDropdown === "services" ? "rotate-180" : ""
+                  }`}
+                />
+              </Link>
+
+              {openDropdown === "services" && (
+                <div
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest("a")) closeMenus();
+                  }}
+                  className="absolute left-0 top-full pt-2 w-72"
+                >
+                  <div className="rounded-xl bg-[#0B2E33] border border-[#4F7C82]/45 shadow-xl p-2">
+                    <Link
+                      to="/services"
+                      className="block px-3 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider text-[#B8E3E9] hover:bg-white/5"
+                    >
+                      All Services Overview
+                    </Link>
+                    <div className="my-1 border-t border-[#4F7C82]/25" />
+                    {SERVICES.map((service) => (
+                      <Link
+                        key={service.slug}
+                        to={service.path}
+                        className={`block px-3 py-2 rounded-lg text-sm transition-colors ${
+                          pathname === service.path
+                            ? "bg-[#4F7C82]/30 text-[#B8E3E9] font-medium"
+                            : "text-[#E6F4F6] hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        {service.shortTitle}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <Link
+              to="/contact"
+              className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                isActive("/contact")
+                  ? "text-[#B8E3E9] bg-white/10"
+                  : "text-[#E6F4F6]/85 hover:text-white hover:bg-white/5"
+              }`}
+            >
+              Contact
+            </Link>
+          </div>
+
+          {/* Desktop Actions: Theme Toggle + Get Started CTA */}
+          <div className="hidden lg:flex items-center gap-3">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#4F7C82]/45 bg-white/5 text-[#B8E3E9] hover:bg-white/15 hover:text-white transition-colors"
+            >
+              {theme === "dark" ? (
+                <Sun size={18} aria-hidden="true" />
               ) : (
-                <ChevronDown size={20} />
+                <Moon size={18} aria-hidden="true" />
               )}
             </button>
 
-            <AnimatePresence>
-              {mobileServicesOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3 }}
-                  className="ml-4 mt-2 flex flex-col gap-3 overflow-hidden"
-                >
-                  {services.map((service) => (
-                    <Link
-                      key={service.slug}
-                      to={`/${service.slug}`}
-                      onClick={() => setMobileOpen(false)}
-                      className="text-gray-400 hover:text-[#93B1B5] py-2 transition"
-                    >
-                      {service.name}
-                    </Link>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <Link
+              to="/started"
+              className="inline-flex items-center justify-center rounded-lg bg-[#B8E3E9] px-4 py-2 text-sm font-semibold text-[#0B2E33] hover:bg-white transition-colors"
+            >
+              Get Started
+            </Link>
           </div>
 
-          <Link
-            to="/contact"
-            onClick={() => setMobileOpen(false)}
-            className={`py-3 ${
-              isActive("/contact")
-                ? "text-[#B8E3E9] font-bold"
-                : "text-gray-300"
-            } hover:text-white transition`}
-          >
-            Contact
-          </Link>
+          {/* Mobile Controls */}
+          <div className="flex lg:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+              }
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#4F7C82]/40 bg-white/5 text-[#B8E3E9] hover:bg-white/10 transition-colors"
+            >
+              {theme === "dark" ? (
+                <Sun size={18} aria-hidden="true" />
+              ) : (
+                <Moon size={18} aria-hidden="true" />
+              )}
+            </button>
 
-          {/* CTA */}
-          <Link
-            to="/started"
-            className="px-8 py-3 rounded-full border border-[#B8E3E9]/60
-                       text-white hover:text-black font-semibold text-lg
-                       transition-all duration-300
-                       hover:bg-[#B8E3E9]"
-          >
-            Get Started
-          </Link>
-        </div>
-      </motion.div>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open navigation menu"
+              aria-expanded={mobileOpen}
+              className="inline-flex items-center justify-center p-2 rounded-lg text-[#B8E3E9] hover:bg-white/10 transition-colors"
+            >
+              <Menu size={24} aria-hidden="true" />
+            </button>
+          </div>
+        </nav>
+      </header>
+
+      {/* Mobile Slide-In Drawer + Backdrop */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={closeMenus}
+              className="fixed inset-0 bg-[#041214]/70 backdrop-blur-xs"
+            />
+
+            {/* Slide-In Panel */}
+            <motion.aside
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "tween", duration: 0.25, ease: "easeOut" }}
+              className="fixed right-0 top-0 bottom-0 w-full max-w-xs bg-[#0B2E33] dark:bg-[#06181B] border-l border-[#4F7C82]/35 shadow-2xl flex flex-col justify-between overflow-y-auto"
+            >
+              <div>
+                {/* Drawer Header */}
+                <div className="flex items-center justify-between px-5 py-4 border-b border-[#4F7C82]/30">
+                  <Link
+                    to="/"
+                    onClick={closeMenus}
+                    className="flex items-center gap-2.5"
+                  >
+                    <img
+                      src="/logo.png"
+                      alt="Sofotonic logo"
+                      className="w-8 h-8 object-contain"
+                    />
+                    <span className="text-lg font-bold text-white">Sofotonic</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={closeMenus}
+                    aria-label="Close navigation menu"
+                    className="p-2 rounded-lg text-[#B8E3E9] hover:bg-white/10 transition-colors"
+                  >
+                    <X size={22} aria-hidden="true" />
+                  </button>
+                </div>
+
+                {/* Drawer Links */}
+                <div
+                  onClick={(e) => {
+                    if ((e.target as HTMLElement).closest("a")) closeMenus();
+                  }}
+                  className="px-4 py-5 space-y-1"
+                >
+                  <Link
+                    to="/"
+                    className={`block px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                      isActive("/")
+                        ? "bg-white/10 text-[#B8E3E9]"
+                        : "text-white hover:bg-white/5"
+                    }`}
+                  >
+                    Home
+                  </Link>
+
+                  <Link
+                    to="/about"
+                    className={`block px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                      isActive("/about")
+                        ? "bg-white/10 text-[#B8E3E9]"
+                        : "text-white hover:bg-white/5"
+                    }`}
+                  >
+                    About
+                  </Link>
+
+                  {/* Projects Accordion */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileSubmenu((prev) =>
+                          prev === "projects" ? null : "projects"
+                        )
+                      }
+                      aria-expanded={mobileSubmenu === "projects"}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                        isActive("/projects")
+                          ? "bg-white/10 text-[#B8E3E9]"
+                          : "text-white hover:bg-white/5"
+                      }`}
+                    >
+                      <span>Projects</span>
+                      <ChevronDown
+                        size={18}
+                        className={`transition-transform duration-200 ${
+                          mobileSubmenu === "projects" ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {mobileSubmenu === "projects" && (
+                      <div className="mt-1 ml-3 pl-3 border-l border-[#4F7C82]/40 space-y-1">
+                        <Link
+                          to="/projects"
+                          className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#B8E3E9] hover:bg-white/5"
+                        >
+                          All Projects
+                        </Link>
+                        {PROJECTS.map((project) => (
+                          <Link
+                            key={project.slug}
+                            to={project.path}
+                            className={`block px-3 py-2 rounded-lg text-sm ${
+                              pathname === project.path
+                                ? "text-[#B8E3E9] bg-white/10"
+                                : "text-[#E6F4F6]/85 hover:bg-white/5"
+                            }`}
+                          >
+                            {project.name}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Services Accordion */}
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setMobileSubmenu((prev) =>
+                          prev === "services" ? null : "services"
+                        )
+                      }
+                      aria-expanded={mobileSubmenu === "services"}
+                      className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                        isActive("/services")
+                          ? "bg-white/10 text-[#B8E3E9]"
+                          : "text-white hover:bg-white/5"
+                      }`}
+                    >
+                      <span>Services</span>
+                      <ChevronDown
+                        size={18}
+                        className={`transition-transform duration-200 ${
+                          mobileSubmenu === "services" ? "rotate-180" : ""
+                        }`}
+                      />
+                    </button>
+                    {mobileSubmenu === "services" && (
+                      <div className="mt-1 ml-3 pl-3 border-l border-[#4F7C82]/40 space-y-1">
+                        <Link
+                          to="/services"
+                          className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#B8E3E9] hover:bg-white/5"
+                        >
+                          All Services
+                        </Link>
+                        {SERVICES.map((service) => (
+                          <Link
+                            key={service.slug}
+                            to={service.path}
+                            className={`block px-3 py-2 rounded-lg text-sm ${
+                              pathname === service.path
+                                ? "text-[#B8E3E9] bg-white/10"
+                                : "text-[#E6F4F6]/85 hover:bg-white/5"
+                            }`}
+                          >
+                            {service.shortTitle}
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <Link
+                    to="/contact"
+                    className={`block px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                      isActive("/contact")
+                        ? "bg-white/10 text-[#B8E3E9]"
+                        : "text-white hover:bg-white/5"
+                    }`}
+                  >
+                    Contact
+                  </Link>
+
+                  <Link
+                    to="/help"
+                    className={`block px-3.5 py-2.5 rounded-lg text-base font-medium transition-colors ${
+                      isActive("/help")
+                        ? "bg-white/10 text-[#B8E3E9]"
+                        : "text-white hover:bg-white/5"
+                    }`}
+                  >
+                    Help
+                  </Link>
+                </div>
+              </div>
+
+              {/* Drawer Footer CTA */}
+              <div className="p-5 border-t border-[#4F7C82]/30 space-y-3">
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="w-full flex items-center justify-between rounded-lg border border-[#4F7C82]/45 bg-white/5 px-4 py-2.5 text-sm font-medium text-[#E6F4F6] hover:bg-white/10 transition-colors"
+                >
+                  <span>Appearance</span>
+                  <span className="inline-flex items-center gap-1.5 text-[#B8E3E9]">
+                    {theme === "dark" ? (
+                      <>
+                        <Sun size={15} aria-hidden="true" /> Light Mode
+                      </>
+                    ) : (
+                      <>
+                        <Moon size={15} aria-hidden="true" /> Dark Mode
+                      </>
+                    )}
+                  </span>
+                </button>
+
+                <Link
+                  to="/started"
+                  onClick={closeMenus}
+                  className="block w-full text-center rounded-lg bg-[#B8E3E9] px-4 py-3 text-sm font-semibold text-[#0B2E33] hover:bg-white transition-colors"
+                >
+                  Get Started
+                </Link>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
     </>
-  )}
-</AnimatePresence>
-
-    </nav>
   );
 }
