@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, ChevronDown, ChevronUp } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronUp, Moon, Sun } from "lucide-react";
 
 const services = [
   { name: "Website Development", slug: "services/web-development" },
@@ -17,7 +17,19 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [desktopServicesOpen, setDesktopServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "dark";
+    return window.localStorage.getItem("sofotonic-theme") === "light" ? "light" : "dark";
+  });
   const location = useLocation();
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.dataset.theme = nextTheme;
+    document.documentElement.classList.toggle("dark", nextTheme === "dark");
+    window.localStorage.setItem("sofotonic-theme", nextTheme);
+  };
 
   // Active check for root paths and individual service slugs
   const isActive = (path: string) => {
@@ -33,8 +45,15 @@ export default function Navbar() {
   const navLinkBase = "relative px-4 py-2 text-white font-medium transition-all duration-300";
   const activeStyle = "bg-white/10 rounded-lg ";
 
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.classList.toggle("dark", theme === "dark");
+    }
+  }, [theme]);
+
   return (
-<nav className="fixed top-0 left-0 w-full z-50
+<nav className="site-navbar fixed top-0 left-0 w-full z-50
 bg-[#0B2E33]/95 backdrop-blur-lg
 border-b border-white/10">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -49,17 +68,19 @@ border-b border-white/10">
         <div className="hidden lg:flex items-center gap-8 absolute left-1/2 -translate-x-1/2">
           <Link
             to="/"
-            className={`${navLinkBase} ${isActive("/") ? activeStyle : "hover:text-cyan-300"}`}
+            className={`${navLinkBase} ${isActive("/") ? activeStyle : "hover:text-[#93B1B5]"}`}
           >
             Home
           </Link>
 
           <Link
             to="/about"
-            className={`${navLinkBase} ${isActive("/about") ? activeStyle : "hover:text-cyan-300"}`}
+            className={`${navLinkBase} ${isActive("/about") ? activeStyle : "hover:text-[#93B1B5]"}`}
           >
             About
           </Link>
+
+          <Link to="/projects" className={`${navLinkBase} ${location.pathname === "/projects" ? activeStyle : "hover:text-[#B8E3E9]"}`}>Projects</Link>
 
           {/* Desktop Services Dropdown */}
           <div
@@ -67,7 +88,7 @@ border-b border-white/10">
             onMouseEnter={() => setDesktopServicesOpen(true)}
             onMouseLeave={() => setDesktopServicesOpen(false)}
           >
-            <button className={`${navLinkBase} flex items-center gap-1 hover:text-cyan-300`}>
+            <button className={`${navLinkBase} flex items-center gap-1 hover:text-[#93B1B5]`}>
               Services
             </button>
 
@@ -78,14 +99,14 @@ border-b border-white/10">
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
                   transition={{ duration: 0.3 }}
-                  className="absolute top-12 left-1/2 -translate-x-1/2 w-80 bg-[#0F3A40]/95 backdrop-blur-md border border-white/10 rounded-2xl p-4"
+                  className="site-nav-dropdown absolute top-12 left-1/2 -translate-x-1/2 w-80 bg-[#0F3A40]/95 backdrop-blur-md border border-white/10 rounded-2xl p-4"
                 >
                   {/* Individual Services - Direct Clean URLs */}
                   {services.map((service) => (
                     <Link
                       key={service.slug}
                       to={`/${service.slug}`}
-                      className="block px-6 py-3 rounded-lg text-gray-200 hover:bg-cyan-400/20 hover:text-white transition"
+                      className="block px-6 py-3 rounded-lg text-gray-200 hover:bg-[#B8E3E9]/20 hover:text-white transition"
                     >
                       {service.name}
                     </Link>
@@ -97,32 +118,38 @@ border-b border-white/10">
 
           <Link
             to="/contact"
-            className={`${navLinkBase} ${isActive("/contact") ? activeStyle : "hover:text-cyan-300"}`}
+            className={`${navLinkBase} ${isActive("/contact") ? activeStyle : "hover:text-[#93B1B5]"}`}
           >
             Contact
           </Link>
         </div>
 
         {/* Desktop Get Started */}
-        <div className="hidden lg:block">
+        <div className="hidden lg:flex items-center gap-3">
+          <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="rounded-full border border-[#93B1B5]/40 p-3 text-[#B8E3E9] hover:bg-[#4F7C82]/30 transition">
+            {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
+          </button>
           <Link
             to="/started"
-            className="px-8 py-3 rounded-full border border-cyan-400/60
+            className="px-8 py-3 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-cyan-400"
+                       hover:bg-[#B8E3E9]"
           >
             Get Started
           </Link>
         </div>
 
         {/* Mobile Hamburger */}
+       <button type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} className="lg:hidden text-[#B8E3E9] mr-3">
+         {theme === "dark" ? <Sun size={22} /> : <Moon size={22} />}
+       </button>
        <button
         onClick={() => setMobileOpen(!mobileOpen)}
          className="lg:hidden relative z-[60] text-white
              transition-all duration-300
              hover:scale-110
-             hover:drop-shadow-[0_0_12px_rgba(56,189,248,0.9)]">
+             hover:drop-shadow-[0_0_12px_rgba(184,227,233,0.9)]">
               {mobileOpen ? (
                 <X size={32} className="transition-transform duration-300 rotate-90"/>
               ) : (
@@ -161,13 +188,13 @@ border-b border-white/10">
   animate={{ x: 0 }}
   exit={{ x: "-100%" }}
   transition={{ duration: 0.4, ease: "easeInOut" }}
-  className="
+  className="site-nav-drawer
     fixed inset-y-0 left-0
     w-[85vw] max-w-[320px]
     h-[100dvh]
     bg-[#0B2E33]/98
     backdrop-blur-xl
-    border-r border-cyan-400/20
+    border-r border-[#B8E3E9]/20
     z-50
     px-6
     pt-6
@@ -196,11 +223,15 @@ border-b border-white/10">
 
         {/* Links */}
         <div className="flex flex-col gap-6 text-lg">
+          <button type="button" onClick={toggleTheme} className="flex items-center gap-3 self-start rounded-full border border-[#93B1B5]/40 px-4 py-2 text-sm text-[#B8E3E9]">
+            {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            Switch to {theme === "dark" ? "light" : "dark"} mode
+          </button>
           <Link
             to="/"
             onClick={() => setMobileOpen(false)}
             className={`py-3 ${
-              isActive("/") ? "text-cyan-400 font-bold" : "text-gray-300"
+              isActive("/") ? "text-[#B8E3E9] font-bold" : "text-gray-300"
             } hover:text-white transition`}
           >
             Home
@@ -210,11 +241,13 @@ border-b border-white/10">
             to="/about"
             onClick={() => setMobileOpen(false)}
             className={`py-3 ${
-              isActive("/about") ? "text-cyan-400 font-bold" : "text-gray-300"
+              isActive("/about") ? "text-[#B8E3E9] font-bold" : "text-gray-300"
             } hover:text-white transition`}
           >
             About
           </Link>
+
+          <Link to="/projects" onClick={() => setMobileOpen(false)} className={`py-3 ${location.pathname === "/projects" ? "text-[#B8E3E9] font-bold" : "text-gray-300"} hover:text-white transition`}>Projects</Link>
 
           {/* Services Dropdown */}
           <div>
@@ -228,7 +261,7 @@ border-b border-white/10">
                   services.some(
                     (s) => location.pathname === `/${s.slug}`
                   )
-                    ? "text-cyan-400 font-bold"
+                    ? "text-[#B8E3E9] font-bold"
                     : ""
                 }
               >
@@ -255,7 +288,7 @@ border-b border-white/10">
                       key={service.slug}
                       to={`/${service.slug}`}
                       onClick={() => setMobileOpen(false)}
-                      className="text-gray-400 hover:text-cyan-300 py-2 transition"
+                      className="text-gray-400 hover:text-[#93B1B5] py-2 transition"
                     >
                       {service.name}
                     </Link>
@@ -270,7 +303,7 @@ border-b border-white/10">
             onClick={() => setMobileOpen(false)}
             className={`py-3 ${
               isActive("/contact")
-                ? "text-cyan-400 font-bold"
+                ? "text-[#B8E3E9] font-bold"
                 : "text-gray-300"
             } hover:text-white transition`}
           >
@@ -280,10 +313,10 @@ border-b border-white/10">
           {/* CTA */}
           <Link
             to="/started"
-            className="px-8 py-3 rounded-full border border-cyan-400/60
+            className="px-8 py-3 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-cyan-400"
+                       hover:bg-[#B8E3E9]"
           >
             Get Started
           </Link>

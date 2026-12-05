@@ -29,7 +29,7 @@ const Values = () => {
     <section className="relative py-24 overflow-hidden">
       {/* Glow Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-cyan-400/10 rounded-full blur-[180px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[#B8E3E9]/10 rounded-full blur-[180px]" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6">
@@ -61,12 +61,12 @@ const Values = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="group bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-lg hover:bg-cyan-400/10 transition"
+                className="group bg-white/5 border border-white/10 rounded-2xl p-6 backdrop-blur-lg hover:bg-[#B8E3E9]/10 transition"
               >
                 <div className="mb-4">
                   <Icon
                     size={32}
-                    className="text-cyan-400 group-hover:scale-110 transition"
+                    className="text-[#B8E3E9] group-hover:scale-110 transition"
                   />
                 </div>
                 <h3 className="text-xl font-semibold text-white mb-3">

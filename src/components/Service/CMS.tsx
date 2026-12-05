@@ -21,8 +21,8 @@ export default function CMS() {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center gap-4 mb-6">
-            <span className="w-16 h-16 rounded-2xl bg-cyan-400/20 flex items-center justify-center">
-              <Globe size={36} className="text-cyan-400" />
+            <span className="w-16 h-16 rounded-2xl bg-[#B8E3E9]/20 flex items-center justify-center">
+              <Globe size={36} className="text-[#B8E3E9]" />
             </span>
           </div>
 
@@ -34,12 +34,12 @@ export default function CMS() {
             We build <strong>custom WordPress & Shopify websites</strong> that are fast,
             secure, and easy to manage.
             Perfect for businesses that want flexibility, scalability, and
-            <span className="text-cyan-400 font-semibold"> high conversions</span>.
+            <span className="text-[#B8E3E9] font-semibold"> high conversions</span>.
           </p>
 
           <Link
             to="/contact"
-            className="inline-block px-8 py-4 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+            className="inline-block px-8 py-4 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
           >
             Start CMS Project
           </Link>
@@ -73,7 +73,7 @@ export default function CMS() {
 
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Gauge size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Gauge size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Fast Performance</h3>
             <p className="text-gray-300 text-sm">
               Optimized loading speed and smooth user experience.
@@ -81,7 +81,7 @@ export default function CMS() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <ShieldCheck size={48} className="mx-auto mb-4 text-cyan-400" />
+            <ShieldCheck size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Secure & Reliable</h3>
             <p className="text-gray-300 text-sm">
               Secure setup, backups, and protection from threats.
@@ -89,7 +89,7 @@ export default function CMS() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <ShoppingBag size={48} className="mx-auto mb-4 text-cyan-400" />
+            <ShoppingBag size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Easy Management</h3>
             <p className="text-gray-300 text-sm">
               Simple dashboards to manage content, products, and orders.
@@ -123,7 +123,7 @@ export default function CMS() {
         </h2>
         <Link
           to="/contact"
-          className="inline-block px-10 py-5 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+          className="inline-block px-10 py-5 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
         >
           Start CMS Development
         </Link>

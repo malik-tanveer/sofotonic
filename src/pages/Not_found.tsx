@@ -9,7 +9,7 @@ export default function Not_found() {
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.6 }}
-        className="max-w-lg w-full text-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-10 shadow-[0_0_40px_rgba(0,255,255,0.15)]"
+        className="max-w-lg w-full text-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-10 shadow-[0_0_40px_rgba(184,227,233,0.15)]"
       >
         {/* Icon */}
         <motion.div
@@ -18,7 +18,7 @@ export default function Not_found() {
           transition={{ repeat: Infinity, repeatType: "reverse", duration: 2 }}
           className="flex justify-center mb-6"
         >
-          <div className="p-5 rounded-full bg-white/10 shadow-[0_0_25px_rgba(0,255,255,0.35)]">
+          <div className="p-5 rounded-full bg-white/10 shadow-[0_0_25px_rgba(184,227,233,0.35)]">
             <AlertTriangle size={48} className="text-white" />
           </div>
         </motion.div>

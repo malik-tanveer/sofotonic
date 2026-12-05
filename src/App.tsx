@@ -17,12 +17,12 @@ import Marketing from "./components/Service/Marketing";
 import Social from "./components/Service/Social";
 import Ecommerce from "./components/Service/Ecommerce";
 import CMS from "./components/Service/CMS";
+import Projects from "./pages/Projects";
 
 
 function App() {
   return (
     <>
-      {/* Navbar har page par */}
       <Navbar />
 
       {/* Pages */}
@@ -30,6 +30,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/services" element={<Services />} />
+        <Route path="/projects" element={<Projects />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/started" element={<Get_started />} />
         <Route path="*" element={<Not_found />} />

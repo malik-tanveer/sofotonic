@@ -37,19 +37,20 @@ const quickLinks = [
   { name: "Home", path: "/" },
   { name: "About Us", path: "/about" },
   { name: "All Services", path: "/services" },
+  { name: "Projects", path: "/projects" },
   { name: "Contact", path: "/contact" },
 ];
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[#0B2E33] text-gray-300 pt-20 pb-10 overflow-hidden">
+    <footer className="site-footer relative bg-[#0B2E33] text-gray-300 pt-20 pb-10 overflow-hidden">
       {/* Subtle Glow */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-cyan-400/10 blur-[180px]" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[#B8E3E9]/10 blur-[180px]" />
       </div>
 
       {/* Top Divider */}
-      <div className="w-full h-px bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent mb-16" />
+      <div className="w-full h-px bg-gradient-to-r from-transparent via-[#B8E3E9]/30 to-transparent mb-16" />
 
       <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
 
@@ -60,7 +61,7 @@ export default function Footer() {
             <span className="text-white font-bold text-2xl">Sofotonic</span>
           </Link>
           <p className="text-sm leading-relaxed text-gray-400">
-            Sofotonic is a modern digital agency delivering high-quality web & app development, UI/UX design, branding, and result-driven marketing solutions to help businesses grow online.
+            Sofotonic is Malik Tanveer's independent digital studio, building clear, responsive websites and useful digital products.
           </p>
         </div>
 
@@ -74,7 +75,7 @@ export default function Footer() {
               <li key={link.path}>
                 <Link
                   to={link.path}
-                  className="hover:text-cyan-300 hover:pl-1 transition-all duration-300"
+                  className="hover:text-[#93B1B5] hover:pl-1 transition-all duration-300"
                 >
                   {link.name}
                 </Link>
@@ -93,7 +94,7 @@ export default function Footer() {
               <li key={service.path}>
                 <Link
                   to={service.path}
-                  className="hover:text-cyan-300 hover:pl-1 transition-all duration-300"
+                  className="hover:text-[#93B1B5] hover:pl-1 transition-all duration-300"
                 >
                   {service.name}
                 </Link>
@@ -111,23 +112,22 @@ export default function Footer() {
             <li>
               <span className="text-white">Email:</span>
               <br />
-              <a href="mailto:hello@sofotonic.com" className="hover:text-cyan-300 transition">
-                sofotonic123@gmail.com
+              <a href="mailto:mtanveerdev.33@gmail.com" className="hover:text-[#93B1B5] transition">
+                mtanveerdev.33@gmail.com
               </a>
             </li>
             <li>
               <span className="text-white">Phone:</span>
               <br />
-              <a href="tel:+923000000000" className="hover:text-cyan-300 transition">
-                +92 300 0000000 
-              <br />
-                +92 300 0000000
+              <a href="tel:+923257048768" className="hover:text-[#93B1B5] transition">
+                +92 325 7048768
               </a>
             </li>
+            <li><span className="text-white">WhatsApp:</span><br /><a href="https://wa.me/923257048768" target="_blank" rel="noreferrer" className="hover:text-[#93B1B5] transition">Message Malik</a></li>
             <li>
               <span className="text-white">Location:</span>
               <br />
-              Karachi Pakistan
+              Pakistan · Working remotely
             </li>
           </ul>
         </div>
@@ -139,9 +139,14 @@ export default function Footer() {
           <p>
             © {new Date().getFullYear()} Sofotonic. All rights reserved.
           </p>
+          <div className="flex gap-4 mt-5 text-sm">
+            <a href="https://github.com/malaik-tanveer" target="_blank" rel="noreferrer" className="hover:text-[#B8E3E9]">GitHub</a>
+            <a href="https://www.linkedin.com/in/malik-tanveer-8bbaa13b2/" target="_blank" rel="noreferrer" className="hover:text-[#B8E3E9]">LinkedIn</a>
+            <a href="https://tanveer-49ddc.web.app/" target="_blank" rel="noreferrer" className="hover:text-[#B8E3E9]">Portfolio</a>
+          </div>
           <p className="mt-4 md:mt-0">
             Crafted with ❤️ by{" "}
-            <span className="text-cyan-300 font-medium">
+            <span className="text-[#93B1B5] font-medium">
               Sofotonic
             </span>
           </p>

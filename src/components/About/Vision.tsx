@@ -29,7 +29,7 @@ const Vision = () => {
     <section className="relative py-24 overflow-hidden">
       {/* Glow Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 right-1/2 translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-cyan-400/10 rounded-full blur-[180px]" />
+        <div className="absolute top-1/2 right-1/2 translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[#B8E3E9]/10 rounded-full blur-[180px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
@@ -46,7 +46,7 @@ const Vision = () => {
             alt="Sofotonic Vision"
             className="rounded-3xl w-full object-cover shadow-2xl"
           />
-          <div className="absolute inset-0 rounded-3xl bg-cyan-400/10 blur-2xl -z-10" />
+          <div className="absolute inset-0 rounded-3xl bg-[#B8E3E9]/10 blur-2xl -z-10" />
         </motion.div>
 
         {/* Right Content */}
@@ -62,7 +62,7 @@ const Vision = () => {
 
           <p className="text-gray-300 text-lg leading-relaxed mb-6">
             Our vision at{" "}
-            <span className="text-cyan-400 font-semibold">Sofotonic</span> is to
+            <span className="text-[#B8E3E9] font-semibold">Sofotonic</span> is to
             become a trusted global digital partner for businesses seeking
             innovation, growth, and long-term success.
           </p>
@@ -84,9 +84,9 @@ const Vision = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="flex gap-4 items-start bg-white/5 border border-white/10 rounded-xl p-5 backdrop-blur-md hover:bg-cyan-400/10 transition"
+                  className="flex gap-4 items-start bg-white/5 border border-white/10 rounded-xl p-5 backdrop-blur-md hover:bg-[#B8E3E9]/10 transition"
                 >
-                  <Icon size={26} className="text-cyan-400 mt-1" />
+                  <Icon size={26} className="text-[#B8E3E9] mt-1" />
                   <div>
                     <h4 className="text-white font-semibold mb-1">
                       {item.title}

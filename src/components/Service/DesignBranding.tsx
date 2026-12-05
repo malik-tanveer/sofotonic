@@ -15,8 +15,8 @@ export default function DesignBranding() {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center gap-4 mb-6">
-            <span className="w-16 h-16 rounded-2xl bg-cyan-400/20 flex items-center justify-center">
-              <Palette size={36} className="text-cyan-400" />
+            <span className="w-16 h-16 rounded-2xl bg-[#B8E3E9]/20 flex items-center justify-center">
+              <Palette size={36} className="text-[#B8E3E9]" />
             </span>
           </div>
 
@@ -28,12 +28,12 @@ export default function DesignBranding() {
             We create <strong>powerful brand identities</strong> and <strong>user-centered designs</strong> 
             that make your business memorable and engaging. From logos, brand guidelines, and social media creatives 
             to intuitive interfaces and conversion-focused UI/UX — everything designed for 
-            <span className="text-cyan-400 font-semibold"> consistency, impact, and growth</span>.
+            <span className="text-[#B8E3E9] font-semibold"> consistency, impact, and growth</span>.
           </p>
 
           <Link
             to="/contact"
-            className="inline-block px-8 py-4 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition-all duration-300"
+            className="inline-block px-8 py-4 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition-all duration-300"
           >
             Start Your Design Project
           </Link>
@@ -67,7 +67,7 @@ export default function DesignBranding() {
 
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Brush size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Brush size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Creative Graphic Design</h3>
             <p className="text-gray-300 text-sm">
               Eye-catching logos, visuals, and brand graphics that stand out.
@@ -75,7 +75,7 @@ export default function DesignBranding() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Layers size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Layers size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Brand Identity</h3>
             <p className="text-gray-300 text-sm">
               Consistent branding across web, print, and social platforms.
@@ -83,7 +83,7 @@ export default function DesignBranding() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Monitor size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Monitor size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Responsive UI/UX</h3>
             <p className="text-gray-300 text-sm">
               Interfaces optimized for mobile, tablet, and desktop users.
@@ -91,7 +91,7 @@ export default function DesignBranding() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Smartphone size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Smartphone size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">User-Centered Experience</h3>
             <p className="text-gray-300 text-sm">
               Intuitive navigation and seamless user flow for better engagement.
@@ -160,7 +160,7 @@ export default function DesignBranding() {
         </h2>
         <Link
           to="/contact"
-          className="inline-block px-10 py-5 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+          className="inline-block px-10 py-5 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
         >
           Start Your Design Project
         </Link>

@@ -25,7 +25,7 @@ const points = [
   {
     icon: Users,
     title: "Reliable Partnership",
-    desc: "We work as your extended team, offering transparency, communication, and long-term support.",
+    desc: "Work directly with Malik for clear updates, practical guidance, and support through delivery.",
   },
   {
     icon: Shield,
@@ -36,11 +36,11 @@ const points = [
 
 const WhyChooseUs = () => {
   return (
-    <section className="relative py-28 bg-[#0B2E33] overflow-hidden">
+    <section className="home-why relative py-28 bg-[#0B2E33] overflow-hidden">
       {/* Subtle background glow */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[#0B2E33]/70" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-cyan-400/15 blur-[200px] rounded-full" />
+        <div className="home-image-overlay absolute inset-0 bg-[#0B2E33]/70" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[600px] bg-[#B8E3E9]/15 blur-[200px] rounded-full" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
@@ -53,10 +53,10 @@ const WhyChooseUs = () => {
           className="text-center max-w-4xl mx-auto mb-20"
         >
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Why Choose <span className="text-cyan-400">Sofotonic</span>
+            Why Choose <span className="text-[#B8E3E9]">Sofotonic</span>
           </h2>
           <p className="text-gray-300 text-lg md:text-xl leading-relaxed">
-            We are your full-service digital partner — combining expert development, creative design, and growth-driven marketing to deliver real business results.
+            Work directly with Malik on web development, digital design, and online growth. Every project gets clear communication and a practical plan.
           </p>
         </motion.div>
 
@@ -72,17 +72,17 @@ const WhyChooseUs = () => {
                 viewport={{ once: true }}
                 transition={{ duration: 0.7, delay: index * 0.1 }}
                 className="group relative rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-md
-                           hover:border-cyan-400/50 transition-all duration-500
-                           hover:shadow-[0_0_60px_rgba(56,189,248,0.3)]"
+                           hover:border-[#B8E3E9]/50 transition-all duration-500
+                           hover:shadow-[0_0_60px_rgba(184,227,233,0.3)]"
               >
                 {/* Icon */}
-                <div className="mb-6 w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center
-                                group-hover:bg-cyan-400 group-hover:scale-110 transition-all duration-500">
-                  <Icon size={32} className="text-cyan-400 group-hover:text-[#0B2E33] transition" />
+                <div className="mb-6 w-16 h-16 rounded-2xl bg-[#B8E3E9]/10 flex items-center justify-center
+                                group-hover:bg-[#B8E3E9] group-hover:scale-110 transition-all duration-500">
+                  <Icon size={32} className="text-[#B8E3E9] group-hover:text-[#0B2E33] transition" />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-cyan-300 transition">
+                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-[#93B1B5] transition">
                   {item.title}
                 </h3>
 

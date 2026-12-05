@@ -7,8 +7,8 @@ const AboutHero = () => {
 
       {/* Background Glow */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 
-          w-[900px] h-[600px] bg-cyan-400/20 blur-[200px] rounded-full" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+          w-[900px] h-[600px] bg-[#B8E3E9]/20 blur-[200px] rounded-full" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6 text-center">
@@ -18,9 +18,9 @@ const AboutHero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="inline-block mb-6 px-6 py-2 rounded-full 
-            bg-cyan-400/10 border border-cyan-400/40 
-            text-cyan-300 text-sm md:text-base font-semibold"
+          className="inline-block mb-6 px-6 py-2 rounded-full
+            bg-[#B8E3E9]/10 border border-[#B8E3E9]/40
+            text-[#93B1B5] text-sm md:text-base font-semibold"
         >
           About Sofotonic
         </motion.div>
@@ -32,7 +32,7 @@ const AboutHero = () => {
           transition={{ duration: 0.9 }}
           className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-6"
         >
-          We Build <span className="text-cyan-400 drop-shadow-[0_0_35px_rgba(56,189,248,0.9)]">
+          Malik Tanveer Builds <span className="text-[#B8E3E9] drop-shadow-[0_0_35px_rgba(184,227,233,0.9)]">
             Digital Experiences
           </span>{" "}
           That Grow Businesses
@@ -45,9 +45,7 @@ const AboutHero = () => {
           transition={{ duration: 0.9, delay: 0.2 }}
           className="text-lg md:text-xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-12"
         >
-          Sofotonic is a full-service digital agency delivering powerful solutions
-          in web development, mobile apps, UI/UX design, branding, e-commerce,
-          and digital marketing — all focused on real business results.
+          Sofotonic is Malik Tanveer's independent digital studio. He works directly with clients on websites, mobile apps, UI/UX, branding, e-commerce, and digital marketing.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -58,12 +56,12 @@ const AboutHero = () => {
           className="flex flex-col sm:flex-row items-center justify-center gap-6"
         >
           <Link
-            to="/service"
-            className="group relative px-10 py-5 rounded-full 
-              bg-gradient-to-r from-cyan-400 to-blue-500 
+            to="/services"
+            className="group relative px-10 py-5 rounded-full
+              bg-gradient-to-r from-[#B8E3E9] to-[#4F7C82]
               text-[#0B2E33] font-bold text-lg
-              shadow-[0_0_70px_rgba(56,189,248,0.9)]
-              hover:shadow-[0_0_110px_rgba(56,189,248,1)]
+              shadow-[0_0_70px_rgba(184,227,233,0.9)]
+              hover:shadow-[0_0_110px_rgba(184,227,233,1)]
               hover:scale-105 transition-all duration-500 overflow-hidden"
           >
             <span className="relative z-10">Explore Our Services</span>
@@ -71,21 +69,21 @@ const AboutHero = () => {
           </Link>
 <Link
             to="/contact"
-            className="px-10 py-5 rounded-full border border-cyan-400/60
+            className="px-10 py-5 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
                        hover:scale-105 transition-all duration-500
-                       hover:shadow-[0_0_90px_rgba(56,189,248,1)]
-                       hover:bg-cyan-400"
+                       hover:shadow-[0_0_90px_rgba(184,227,233,1)]
+                       hover:bg-[#B8E3E9]"
           >
           Contact Us →
           </Link>
           {/* <Link
-            className="px-10 py-5 rounded-full 
-              border-2 border-cyan-400 
-              text-cyan-400 font-semibold text-lg
+            className="px-10 py-5 rounded-full
+              border-2 border-[#B8E3E9]
+              text-[#B8E3E9] font-semibold text-lg
               bg-white/5 backdrop-blur-md
-              hover:bg-cyan-400 hover:text-[#0B2E33]
+              hover:bg-[#B8E3E9] hover:text-[#0B2E33]
           >
           </Link> */}
         </motion.div>

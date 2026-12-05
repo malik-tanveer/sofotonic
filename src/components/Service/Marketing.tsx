@@ -20,8 +20,8 @@ export default function Marketing() {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center gap-4 mb-6">
-            <span className="w-16 h-16 rounded-2xl bg-cyan-400/20 flex items-center justify-center">
-              <TrendingUp size={36} className="text-cyan-400" />
+            <span className="w-16 h-16 rounded-2xl bg-[#B8E3E9]/20 flex items-center justify-center">
+              <TrendingUp size={36} className="text-[#B8E3E9]" />
             </span>
           </div>
 
@@ -33,12 +33,12 @@ export default function Marketing() {
             We help businesses <strong>rank higher, attract traffic, and convert leads</strong>
             through smart SEO and performance-driven digital marketing.
             From Google search to paid ads — everything optimized for
-            <span className="text-cyan-400 font-semibold"> growth & ROI</span>.
+            <span className="text-[#B8E3E9] font-semibold"> growth & ROI</span>.
           </p>
 
           <Link
             to="/contact"
-            className="inline-block px-8 py-4 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+            className="inline-block px-8 py-4 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
           >
             Start Marketing Campaign
           </Link>
@@ -72,7 +72,7 @@ export default function Marketing() {
 
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Search size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Search size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">SEO Optimization</h3>
             <p className="text-gray-300 text-sm">
               Keyword research, on-page SEO, technical SEO, and backlinks.
@@ -80,7 +80,7 @@ export default function Marketing() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Megaphone size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Megaphone size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Paid Ads</h3>
             <p className="text-gray-300 text-sm">
               Google Ads & social ads focused on conversions and ROI.
@@ -88,7 +88,7 @@ export default function Marketing() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <BarChart3 size={48} className="mx-auto mb-4 text-cyan-400" />
+            <BarChart3 size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Analytics & Reporting</h3>
             <p className="text-gray-300 text-sm">
               Monthly reports, insights, and performance tracking.
@@ -157,7 +157,7 @@ export default function Marketing() {
         </h2>
         <Link
           to="/contact"
-          className="inline-block px-10 py-5 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+          className="inline-block px-10 py-5 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
         >
           Start Digital Marketing
         </Link>

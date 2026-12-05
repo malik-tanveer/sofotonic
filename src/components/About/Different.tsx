@@ -29,7 +29,7 @@ const Different = () => {
     <section className="relative py-24 overflow-hidden">
       {/* Glow Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[950px] h-[950px] bg-cyan-400/10 rounded-full blur-[180px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[950px] h-[950px] bg-[#B8E3E9]/10 rounded-full blur-[180px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
@@ -58,9 +58,9 @@ const Different = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
             viewport={{ once: true }}
-            className="bg-cyan-400/10 border border-cyan-400/30 rounded-3xl p-6"
+            className="bg-[#B8E3E9]/10 border border-[#B8E3E9]/30 rounded-3xl p-6"
           >
-            <h3 className="text-2xl font-bold text-cyan-400 mb-6 flex items-center gap-2">
+            <h3 className="text-2xl font-bold text-[#B8E3E9] mb-6 flex items-center gap-2">
               <Sparkles size={22} /> Sofotonic
             </h3>
 
@@ -68,7 +68,7 @@ const Different = () => {
               {comparison.map((item, index) => (
                 <div key={index}>
                   <div className="flex items-start gap-3 mb-2">
-                    <CheckCircle className="text-cyan-400 mt-1" size={20} />
+                    <CheckCircle className="text-[#B8E3E9] mt-1" size={20} />
                     <p className="text-white font-medium">{item.title}</p>
                   </div>
                   <p className="text-gray-300 text-sm ml-8">

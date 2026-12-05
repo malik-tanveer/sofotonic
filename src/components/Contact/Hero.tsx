@@ -5,7 +5,7 @@ const Hero = () => {
     <section className="relative py-20 md:py-28 lg:py-36 bg-[#0B2E33] overflow-hidden">
       {/* Simple Clean Glow Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] md:w-[1000px] md:h-[1000px] bg-cyan-400/10 rounded-full blur-[200px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] md:w-[1000px] md:h-[1000px] bg-[#B8E3E9]/10 rounded-full blur-[200px]" />
       </div>
 
       <div className="max-w-5xl mx-auto px-6 text-center">
@@ -17,7 +17,7 @@ const Hero = () => {
           transition={{ duration: 0.8 }}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight"
         >
-          Get in <span className="text-cyan-400">Touch</span>
+          Get in <span className="text-[#B8E3E9]">Touch</span>
         </motion.h1>
 
         {/* Description */}
@@ -41,12 +41,12 @@ const Hero = () => {
         >
           <button
             onClick={() => window.scrollTo({ top: window.innerHeight, behavior: "smooth" })}
-className="px-10 py-5 rounded-full border border-cyan-400/60
+className="px-10 py-5 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
                        hover:scale-105 transition-all duration-500
-                       hover:shadow-[0_0_90px_rgba(56,189,248,1)]
-                       hover:bg-cyan-400"          >
+                       hover:shadow-[0_0_90px_rgba(184,227,233,1)]
+                       hover:bg-[#B8E3E9]"          >
             Send us a Message
           </button>
         </motion.div>

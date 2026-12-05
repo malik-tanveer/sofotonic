@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Hero = () => {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0B2E33]">
+    <section className="home-hero relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0B2E33]">
 
       {/* Background */}
       <div className="absolute inset-0 -z-10">
@@ -12,11 +12,11 @@ const Hero = () => {
           alt="Abstract digital background"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-[#0B2E33]/80" />
+        <div className="home-image-overlay absolute inset-0 bg-[#0B2E33]/80" />
         <div className="absolute top-1/2 left-1/2 
                         -translate-x-1/2 -translate-y-1/2 
                         w-[600px] h-[600px] 
-                        bg-cyan-400/10 rounded-full blur-[180px]" />
+                        bg-[#B8E3E9]/10 rounded-full blur-[180px]" />
       </div>
 
       {/* Content */}
@@ -27,8 +27,8 @@ const Hero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           className="inline-flex items-center gap-2 mb-6 px-5 py-2 rounded-full
-                     border border-cyan-400/30 bg-cyan-400/5
-                     backdrop-blur-md text-cyan-300 text-sm font-medium"
+                     border border-[#B8E3E9]/30 bg-[#B8E3E9]/5
+                     backdrop-blur-md text-[#93B1B5] text-sm font-medium"
         >
         Modern Digital Solutions
         </motion.div>
@@ -40,8 +40,8 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.1 }}
           className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6"
         >
-          We Build{" "}
-          <span className="text-cyan-400">Digital Experiences</span>
+          Malik Builds{" "}
+          <span className="text-[#B8E3E9]">Digital Experiences</span>
           <br />
           That Grow Your Business
         </motion.h1>
@@ -53,8 +53,7 @@ const Hero = () => {
           transition={{ duration: 0.8, delay: 0.3 }}
           className="max-w-2xl mx-auto text-gray-300 text-lg md:text-xl leading-relaxed mb-10"
         >
-          High-quality web & app development, UI/UX design, branding,
-          AI-powered frontends, and digital marketing — all in one place.
+          Independent web development and digital services, delivered directly by Malik Tanveer through Sofotonic.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -67,19 +66,19 @@ const Hero = () => {
           <Link
             to="/contact"
             className="relative px-8 py-4 rounded-full
-                       bg-cyan-400 text-[#0B2E33] font-semibold
+                       bg-[#B8E3E9] text-[#0B2E33] font-semibold
                        hover:scale-105 transition-transform duration-300
-                       shadow-[0_0_40px_rgba(56,189,248,0.5)]"
+                       shadow-[0_0_40px_rgba(184,227,233,0.5)]"
           >
             Start Your Project
           </Link>
 
           <Link
             to="/services"
-            className="px-8 py-4 rounded-full border border-cyan-400/60
+            className="px-8 py-4 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-cyan-400"
+                       hover:bg-[#B8E3E9]"
           >
             View Services
           </Link>

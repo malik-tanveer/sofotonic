@@ -15,8 +15,8 @@ export default function Social() {
           transition={{ duration: 0.8 }}
         >
           <div className="flex items-center gap-4 mb-6">
-            <span className="w-16 h-16 rounded-2xl bg-cyan-400/20 flex items-center justify-center">
-              <Megaphone size={36} className="text-cyan-400" />
+            <span className="w-16 h-16 rounded-2xl bg-[#B8E3E9]/20 flex items-center justify-center">
+              <Megaphone size={36} className="text-[#B8E3E9]" />
             </span>
           </div>
 
@@ -28,12 +28,12 @@ export default function Social() {
             We manage and grow your <strong>social media presence</strong> with strategic content,
             consistent posting, and data-driven campaigns.
             From Instagram to Facebook — everything optimized for
-            <span className="text-cyan-400 font-semibold"> engagement, reach, and conversions</span>.
+            <span className="text-[#B8E3E9] font-semibold"> engagement, reach, and conversions</span>.
           </p>
 
           <Link
             to="/contact"
-            className="inline-block px-8 py-4 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+            className="inline-block px-8 py-4 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
           >
             Start Social Media Growth
           </Link>
@@ -67,7 +67,7 @@ export default function Social() {
 
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12">
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Instagram size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Instagram size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Content Creation</h3>
             <p className="text-gray-300 text-sm">
               High-quality posts, reels, and stories tailored to your brand.
@@ -75,7 +75,7 @@ export default function Social() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <Calendar size={48} className="mx-auto mb-4 text-cyan-400" />
+            <Calendar size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Consistent Posting</h3>
             <p className="text-gray-300 text-sm">
               Strategic scheduling to keep your audience engaged.
@@ -83,7 +83,7 @@ export default function Social() {
           </motion.div>
 
           <motion.div className="bg-white/5 p-8 rounded-3xl text-center hover:scale-105 transition">
-            <BarChart3 size={48} className="mx-auto mb-4 text-cyan-400" />
+            <BarChart3 size={48} className="mx-auto mb-4 text-[#B8E3E9]" />
             <h3 className="text-xl font-bold mb-2">Analytics & Growth</h3>
             <p className="text-gray-300 text-sm">
               Data-driven insights to improve reach and conversions.
@@ -117,7 +117,7 @@ export default function Social() {
         </h2>
         <Link
           to="/contact"
-          className="inline-block px-10 py-5 bg-cyan-400 text-[#0B2E33] font-bold rounded-full text-lg hover:bg-cyan-300 transition"
+          className="inline-block px-10 py-5 bg-[#B8E3E9] text-[#0B2E33] font-bold rounded-full text-lg hover:bg-[#93B1B5] transition"
         >
           Start Social Media Management
         </Link>

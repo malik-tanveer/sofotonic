@@ -10,7 +10,7 @@ const CTA = () => {
         <div className="absolute inset-0 -z-10">
           <div
             className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
-      w-[900px] h-[600px] bg-cyan-400/15 blur-[200px] rounded-full"
+      w-[900px] h-[600px] bg-[#B8E3E9]/15 blur-[200px] rounded-full"
           />
         </div>
 
@@ -23,8 +23,8 @@ const CTA = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
             className="inline-block mb-6 px-6 py-2 rounded-full
-      bg-cyan-400/10 border border-cyan-400/30
-      text-cyan-300 text-sm font-semibold tracking-wide"
+      bg-[#B8E3E9]/10 border border-[#B8E3E9]/30
+      text-[#93B1B5] text-sm font-semibold tracking-wide"
           >
             Let’s Work Together
           </motion.span>
@@ -38,7 +38,7 @@ const CTA = () => {
             className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight mb-8"
           >
             Ready to Grow Your{" "}
-            <span className="text-cyan-400 drop-shadow-[0_0_30px_rgba(56,189,248,0.9)]">
+            <span className="text-[#B8E3E9] drop-shadow-[0_0_30px_rgba(184,227,233,0.9)]">
               Digital Presence?
             </span>
           </motion.h2>
@@ -68,10 +68,10 @@ const CTA = () => {
             <Link
               to="/contact"
               className="group relative px-10 py-5 rounded-full
-        bg-gradient-to-r from-cyan-400 to-blue-500
+        bg-gradient-to-r from-[#B8E3E9] to-[#4F7C82]
         text-[#0B2E33] font-bold text-lg md:text-xl
-        shadow-[0_0_70px_rgba(56,189,248,0.85)]
-        hover:shadow-[0_0_120px_rgba(56,189,248,1)]
+        shadow-[0_0_70px_rgba(184,227,233,0.85)]
+        hover:shadow-[0_0_120px_rgba(184,227,233,1)]
         hover:scale-105 transition-all duration-500 overflow-hidden"
             >
               

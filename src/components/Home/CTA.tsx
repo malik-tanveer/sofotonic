@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const CTA = () => {
   return (
-    <section className="relative py-28 bg-[#0B2E33] overflow-hidden">
+    <section className="home-cta relative py-28 bg-[#0B2E33] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
         <img
@@ -11,7 +11,7 @@ const CTA = () => {
           alt="Tech background"
           className="w-full h-full object-cover opacity-15"
         />
-        <div className="absolute inset-0 bg-[#0B2E33]/80" />
+        <div className="home-image-overlay absolute inset-0 bg-[#0B2E33]/80" />
       </div>
 
       <div className="max-w-6xl mx-auto px-6 text-center">
@@ -25,7 +25,7 @@ const CTA = () => {
         >
           Let’s Build Something
           <br />
-          <span className="text-cyan-400">Powerful Together</span>
+          <span className="text-[#B8E3E9]">Powerful Together</span>
         </motion.h2>
 
         {/* Text */}
@@ -51,7 +51,7 @@ const CTA = () => {
           {/* Primary CTA */}
           <Link
             to="/contact"
-            className="px-10 py-5 rounded-full bg-cyan-400
+            className="px-10 py-5 rounded-full bg-[#B8E3E9]
                        font-semibold text-lg
                        transition-all duration-300
                        hover:bg-syan-300 "
@@ -62,10 +62,10 @@ const CTA = () => {
           {/* Secondary CTA */}
           <Link
             to="/services"
-            className="px-10 py-5 rounded-full border border-cyan-400/60
+            className="px-10 py-5 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-cyan-400 "
+                       hover:bg-[#B8E3E9] "
           >
             View Our Services
           </Link>
@@ -79,7 +79,7 @@ const CTA = () => {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-12 text-sm text-gray-400"
         >
-          Trusted by startups & growing businesses worldwide
+          One point of contact from your first message through delivery.
         </motion.p>
       </div>
     </section>

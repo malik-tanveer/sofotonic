@@ -47,14 +47,14 @@ const steps = [
 
 const Process = () => {
   return (
-    <section className="relative py-32 bg-[#0B2E33] overflow-hidden">
+    <section className="home-process relative py-32 bg-[#0B2E33] overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
         <img
           src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1600"
           className="w-full h-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-[#0B2E33]/70" />
+        <div className="home-image-overlay absolute inset-0 bg-[#0B2E33]/70" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
@@ -66,11 +66,11 @@ const Process = () => {
           transition={{ duration: 0.8 }}
           className="text-center max-w-4xl mx-auto mb-28"
         >
-          <span className="text-cyan-400 uppercase tracking-widest text-sm font-semibold">
+          <span className="text-[#B8E3E9] uppercase tracking-widest text-sm font-semibold">
             Our Process
           </span>
           <h2 className="mt-6 text-5xl md:text-6xl font-bold text-white">
-            From Idea to <span className="text-cyan-400">Digital Success</span>
+            From Idea to <span className="text-[#B8E3E9]">Digital Success</span>
           </h2>
           <p className="mt-6 text-gray-300 text-xl leading-relaxed">
             A refined and proven approach that blends strategy, creativity, and technology.
@@ -101,15 +101,15 @@ const Process = () => {
                       alt={item.title}
                       className="w-full h-[420px] object-cover"
                     />
-                    <div className="absolute inset-0 bg-cyan-400/10" />
+                    <div className="absolute inset-0 bg-[#B8E3E9]/10" />
                   </div>
                 </div>
 
                 {/* Content */}
                 <div className={`${reverse ? "md:order-1" : ""}`}>
-                  <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 p-12 hover:border-cyan-400/60 transition">
+                  <div className="rounded-3xl bg-white/5 backdrop-blur-xl border border-white/10 p-12 hover:border-[#B8E3E9]/60 transition">
                     
-                    <h3 className="text-cyan-400 text-6xl font-bold block mb-6">
+                    <h3 className="text-[#B8E3E9] text-6xl font-bold block mb-6">
                       {item.title}
                     </h3>
                     <p className="text-gray-300 text-lg leading-relaxed">

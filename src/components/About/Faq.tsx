@@ -5,11 +5,11 @@ import { Plus, Minus } from "lucide-react";
 const faqs = [
   {
     q: "What services does Sofotonic provide?",
-    a: "We provide complete digital solutions including website & mobile app development, UI/UX design, branding, AI-driven frontend experiences, SEO, and digital marketing."
+    a: "Malik offers website development, mobile apps, UI/UX and branding, e-commerce, WordPress and Shopify, social media support, and digital marketing services."
   },
   {
     q: "How long has Sofotonic been operating?",
-    a: "Sofotonic started around 6 months ago. While we are a young agency, our focus is on quality, transparency, and delivering real business value."
+    a: "Sofotonic is Malik Tanveer's independent digital studio. Malik works directly with clients from the first discussion through delivery."
   },
   {
     q: "Do you work with startups or small businesses?",
@@ -20,8 +20,8 @@ const faqs = [
     a: "Absolutely. From strategy and design to development, deployment, and growth — we handle end-to-end digital projects."
   },
   {
-    q: "How can we contact your team?",
-    a: "You can reach us through email or the contact form on our website. We usually respond within 24 hours."
+    q: "How can I contact Malik?",
+    a: "Email mtanveerdev.33@gmail.com, call or WhatsApp +92 325 7048768, or use the contact form on this website."
   },
 ];
 
@@ -32,7 +32,7 @@ const Faq = () => {
     <section className="relative py-24 overflow-hidden">
       {/* Glow Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-cyan-400/10 rounded-full blur-[180px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[850px] h-[850px] bg-[#B8E3E9]/10 rounded-full blur-[180px]" />
       </div>
 
       <div className="max-w-4xl mx-auto px-6">
@@ -77,9 +77,9 @@ const Faq = () => {
                     {item.q}
                   </span>
                   {isOpen ? (
-                    <Minus className="text-cyan-400" />
+                    <Minus className="text-[#B8E3E9]" />
                   ) : (
-                    <Plus className="text-cyan-400" />
+                    <Plus className="text-[#B8E3E9]" />
                   )}
                 </button>
 

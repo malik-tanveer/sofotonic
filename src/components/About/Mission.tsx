@@ -29,7 +29,7 @@ const Mission = () => {
     <section className="relative py-24 overflow-hidden">
       {/* Glow Background */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-cyan-400/10 rounded-full blur-[180px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-[#B8E3E9]/10 rounded-full blur-[180px]" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
@@ -45,7 +45,7 @@ const Mission = () => {
           </h2>
 
           <p className="text-gray-300 text-lg leading-relaxed mb-6">
-            At <span className="text-cyan-400 font-semibold">Sofotonic</span>,
+            At <span className="text-[#B8E3E9] font-semibold">Sofotonic</span>,
             our mission is to help businesses succeed in the digital world by
             delivering powerful, scalable, and result-driven digital solutions.
           </p>
@@ -67,9 +67,9 @@ const Mission = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   viewport={{ once: true }}
-                  className="bg-white/5 border border-white/10 rounded-xl p-5 backdrop-blur-md hover:bg-cyan-400/10 transition"
+                  className="bg-white/5 border border-white/10 rounded-xl p-5 backdrop-blur-md hover:bg-[#B8E3E9]/10 transition"
                 >
-                  <Icon className="text-cyan-400 mb-3" size={28} />
+                  <Icon className="text-[#B8E3E9] mb-3" size={28} />
                   <h4 className="text-white font-semibold mb-2">
                     {item.title}
                   </h4>
@@ -97,7 +97,7 @@ const Mission = () => {
           />
 
           {/* Image Glow */}
-          <div className="absolute inset-0 rounded-3xl bg-cyan-400/10 blur-2xl -z-10" />
+          <div className="absolute inset-0 rounded-3xl bg-[#B8E3E9]/10 blur-2xl -z-10" />
         </motion.div>
       </div>
     </section>

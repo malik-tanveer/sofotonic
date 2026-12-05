@@ -37,12 +37,26 @@ const services = [
     icon: ShoppingCart,
     slug: "services/ecommerce-solutions",
     skills: ["Shopify", "WooCommerce", "Payments", "Optimization"],
+  },
+  {
+    title: "Social Media Management",
+    desc: "Consistent content planning and channel support shaped around your brand and audience.",
+    icon: Megaphone,
+    slug: "services/social-media-management",
+    skills: ["Content planning", "Social creatives", "Scheduling", "Reporting"],
+  },
+  {
+    title: "WordPress & Shopify",
+    desc: "Manageable websites and online stores built around the tools your team needs.",
+    icon: Globe,
+    slug: "services/wordpress-shopify",
+    skills: ["WordPress", "Shopify", "CMS setup", "Store setup"],
   }
 ];
 
 const Services = () => {
   return (
-    <section className="relative bg-[#0B2E33] text-white py-32 overflow-hidden">
+    <section className="home-services relative bg-[#0B2E33] text-white py-32 overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0 -z-10">
         <img
@@ -50,8 +64,8 @@ const Services = () => {
           alt="tech background"
           className="w-full h-full object-cover opacity-20"
         />
-        <div className="absolute inset-0 bg-[#0B2E33]/70" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-cyan-400/20 blur-[220px] rounded-full" />
+        <div className="home-image-overlay absolute inset-0 bg-[#0B2E33]/70" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-[#B8E3E9]/20 blur-[220px] rounded-full" />
       </div>
 
       <div className="max-w-7xl mx-auto px-6">
@@ -64,7 +78,7 @@ const Services = () => {
             transition={{ duration: 0.8 }}
             className="text-5xl md:text-6xl lg:text-7xl font-bold mb-8"
           >
-            Our <span className="text-cyan-400">Services</span>
+            Our <span className="text-[#B8E3E9]">Services</span>
           </motion.h2>
 
           <motion.p
@@ -92,20 +106,20 @@ const Services = () => {
                 transition={{ duration: 0.8, delay: index * 0.12 }}
                 whileHover={{ y: -12 }}
                 className="group relative rounded-3xl border border-white/10 bg-white/5 p-10 backdrop-blur-lg
-                           hover:border-cyan-400/60 transition-all duration-700
-                           hover:shadow-[0_0_80px_rgba(56,189,248,0.45)]"
+                           hover:border-[#B8E3E9]/60 transition-all duration-700
+                           hover:shadow-[0_0_80px_rgba(184,227,233,0.45)]"
               >
                 {/* Glow */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-cyan-400/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#B8E3E9]/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
 
                 {/* Icon */}
-                <div className="mb-8 w-16 h-16 rounded-2xl bg-cyan-400/10 flex items-center justify-center
-                                group-hover:bg-cyan-400 transition-all duration-700">
-                  <Icon className="w-8 h-8 text-cyan-400 group-hover:text-[#0B2E33]" />
+                <div className="mb-8 w-16 h-16 rounded-2xl bg-[#B8E3E9]/10 flex items-center justify-center
+                                group-hover:bg-[#B8E3E9] transition-all duration-700">
+                  <Icon className="w-8 h-8 text-[#B8E3E9] group-hover:text-[#0B2E33]" />
                 </div>
 
                 {/* Title */}
-                <h3 className="text-3xl font-bold mb-4 group-hover:text-cyan-300 transition">
+                <h3 className="text-3xl font-bold mb-4 group-hover:text-[#93B1B5] transition">
                   {service.title}
                 </h3>
 
@@ -120,7 +134,7 @@ const Services = () => {
                     <span
                       key={skill}
                       className="px-4 py-2 rounded-full text-sm font-semibold
-                                 bg-cyan-400/10 text-cyan-300 border border-cyan-400/20"
+                                 bg-[#B8E3E9]/10 text-[#93B1B5] border border-[#B8E3E9]/20"
                     >
                       {skill}
                     </span>
@@ -130,7 +144,7 @@ const Services = () => {
                 {/* Link */}
                 <Link
                   to={`/${service.slug}`}
-                  className="inline-flex items-center text-cyan-400 font-bold text-lg hover:text-cyan-200 transition"
+                  className="inline-flex items-center text-[#B8E3E9] font-bold text-lg hover:text-[#B8E3E9] transition"
                 >
                   View Service
                   <svg
@@ -157,10 +171,10 @@ const Services = () => {
 
           <Link
             to="/services"
-            className="px-12 py-5 rounded-full border border-cyan-400/60
+            className="px-12 py-5 rounded-full border border-[#B8E3E9]/60
                        text-white hover:text-black font-semibold text-lg
                        transition-all duration-300
-                       hover:bg-cyan-400"
+                       hover:bg-[#B8E3E9]"
           >
             View All Services
           </Link>

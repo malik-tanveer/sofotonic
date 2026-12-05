@@ -107,7 +107,7 @@ const ServiceSection = () => {
               transition={{ duration: 0.4, delay: serviceIdx * 0.05 }}
               className="w-full max-w-sm bg-[#0F3A40]/60 backdrop-blur-xl rounded-2xl px-7 py-8 border border-white/5"
             >
-              <h3 className="text-lg font-semibold text-cyan-400 mb-3">
+              <h3 className="text-lg font-semibold text-[#B8E3E9] mb-3">
                 {service.title}
               </h3>
 
@@ -120,13 +120,13 @@ const ServiceSection = () => {
                   <li key={pointIdx}>
                     <button
                       onClick={() => togglePoint(serviceIdx, pointIdx)}
-                      className="flex items-center gap-2 text-sm text-gray-300 hover:text-cyan-400 transition w-full justify-between"
+                      className="flex items-center gap-2 text-sm text-gray-300 hover:text-[#B8E3E9] transition w-full justify-between"
                     >
                       <div className="flex items-center gap-2">
-                        <span className="text-cyan-400">▹</span>
+                        <span className="text-[#B8E3E9]">▹</span>
                         {point.title}
                       </div>
-                      <span className="text-cyan-400">
+                      <span className="text-[#B8E3E9]">
                         {activePoints[serviceIdx] === pointIdx ? "−" : "+"}
                       </span>
                     </button>
