@@ -52,9 +52,9 @@ export default function Home() {
               transition={{ duration: 0.4 }}
               className="lg:col-span-6"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#4F7C82]/50 bg-[#4F7C82]/20 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8E3E9]">
+              <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-[#4F7C82]/50 bg-[#4F7C82]/20 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#B8E3E9]">
                 <img src="/logo.png" alt="" className="w-4 h-4 object-contain" />
-                <span>Digital Product &amp; Software Studio · {BRAND.location}</span>
+                <span className="min-w-0 break-words">Digital Product &amp; Software Studio · {BRAND.location}</span>
               </div>
 
               <h1 className="mt-6 text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-white leading-[1.1]">
@@ -88,18 +88,18 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: 0.1 }}
-              className="lg:col-span-6"
+              className="lg:col-span-6 min-w-0"
             >
-              <div className="rounded-xl border border-[#4F7C82]/45 bg-[#072125] p-5 sm:p-6 shadow-2xl">
+              <div className="min-w-0 rounded-xl border border-[#4F7C82]/45 bg-[#072125] p-3 sm:p-5 lg:p-6 shadow-2xl">
                 {/* Mockup Window Chrome */}
-                <div className="flex items-center justify-between border-b border-[#4F7C82]/30 pb-3.5">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-[#4F7C82]/30 pb-3.5">
+                  <div className="flex min-w-0 items-center gap-2.5">
                     <img src="/logo.png" alt="Sofotonic" className="w-6 h-6 object-contain" />
-                    <span className="text-sm font-bold text-white">
+                    <span className="truncate text-sm font-bold text-white">
                       Sofotonic Product Suite
                     </span>
                   </div>
-                  <span className="text-xs font-medium text-[#B8E3E9]">
+                  <span className="hidden shrink-0 text-xs font-medium text-[#B8E3E9] sm:block">
                     Custom Software &amp; Platforms
                   </span>
                 </div>

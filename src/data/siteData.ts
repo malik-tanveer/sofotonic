@@ -656,132 +656,132 @@ export const PROJECTS: ProjectItem[] = [
     statusLabel: "Sofotonic Product · Inquiry Available",
     // Explicitly no live website URL per project specification
   },
-  {
-    slug: "estavo",
-    path: "/projects/estavo",
-    name: "ESTAVO",
-    category: "Real Estate Marketplace & Property Management Platform",
-    tagline: "Connecting property owners, tenants, agents, buyers, and sellers in one structured real estate platform.",
-    shortDesc:
-      "A real estate marketplace and property management platform built to streamline property listings, inquiries, and management workflows.",
-    overview:
-      "ESTAVO is a Sofotonic real estate platform built to bridge property discovery and day-to-day property management for everyone involved in the real estate lifecycle.",
-    purpose:
-      "Real estate workflows are often fragmented between listing portals and manual tenant or owner communication. ESTAVO unifies property discovery for buyers and renters with structured management tools for owners and agents.",
-    keyFeatures: [
-      "Structured property listings for sale and rent",
-      "Dedicated workflows for owners, tenants, agents, buyers, and sellers",
-      "Property search, filtering, and detailed property views",
-      "Tenant and property management coordination",
-      "Direct inquiry and communication pathways",
-      "Responsive interface for browsing on mobile and desktop",
-    ],
-    highlights: [
-      {
-        title: "For Buyers & Sellers",
-        description: "Clear property presentation, key specifications, and direct inquiry workflows.",
-      },
-      {
-        title: "For Owners & Tenants",
-        description: "Organized property records and streamlined communication for ongoing tenancy.",
-      },
-      {
-        title: "For Real Estate Agents",
-        description: "Centralized listing management and structured lead handling.",
-      },
-    ],
-    audience: [
-      "Property owners & landlords",
-      "Tenants & renters",
-      "Real estate agents & agencies",
-      "Property buyers & sellers",
-    ],
-    techStack: ["React", "TypeScript", "Modern Web Architecture", "Responsive UI"],
-    statusLabel: "Sofotonic Product",
-  },
-  {
-    slug: "sofomsg",
-    path: "/projects/sofomsg",
-    name: "Sofomsg",
-    category: "Privacy-Focused Secret Messaging Platform",
-    tagline: "Share password-protected text and voice messages via private links and QR codes.",
-    shortDesc:
-      "A privacy-focused secret messaging web platform for sending password-protected text and voice messages with shareable links and QR codes.",
-    overview:
-      "Sofomsg is a focused privacy utility from Sofotonic designed for sharing sensitive or personal messages without leaving them exposed in standard chat threads.",
-    purpose:
-      "Sometimes you need to share a confidential note, credential, or personal voice message with an extra layer of access control. Sofomsg lets senders protect text or voice messages with a password and share access via a clean link or QR code.",
-    keyFeatures: [
-      "Password-protected text message creation",
-      "Password-protected voice message recording and playback",
-      "Instant shareable private links",
-      "Built-in QR code generation for easy mobile sharing",
-      "Clean, distraction-free reading and listening experience",
-      "Privacy-first minimal user interface",
-    ],
-    highlights: [
-      {
-        title: "Text & Voice Protection",
-        description: "Lock both written notes and recorded voice messages behind a sender-defined password.",
-      },
-      {
-        title: "Links & QR Codes",
-        description: "Share protected messages across devices with a single link or scannable QR code.",
-      },
-      {
-        title: "Minimal & Fast",
-        description: "Focused interface with zero clutter so creating and opening messages takes seconds.",
-      },
-    ],
-    audience: [
-      "Individuals sharing private notes or voice messages",
-      "Teams exchanging sensitive one-time information",
-      "Users who want simple link- and QR-based message access",
-    ],
-    techStack: ["React", "TypeScript", "Web Audio API", "QR Code Generation"],
-    statusLabel: "Sofotonic Product",
-  },
-  {
-    slug: "sofotonic-brief",
-    path: "/projects/sofotonic-brief",
-    name: "Sofotonic Brief",
-    category: "News & AI-Based News Platform",
-    tagline: "Clear, concise news reading powered by AI-assisted summarization and structured topic feeds.",
-    shortDesc:
-      "A news and AI-based news platform designed to help readers stay informed with concise summaries and organized topic coverage.",
-    overview:
-      "Sofotonic Brief is Sofotonic's news and AI-assisted briefing platform built for readers who want clarity over information overload.",
-    purpose:
-      "Modern news feeds are noisy and time-consuming. Sofotonic Brief organizes current stories into clean, scannable briefs using AI-assisted summarization so readers can understand key developments quickly.",
-    keyFeatures: [
-      "AI-assisted concise news summaries",
-      "Clean, distraction-free reading layout",
-      "Structured news categories and topic browsing",
-      "Mobile-friendly card and article presentation",
-      "Fast, lightweight web reading experience",
-    ],
-    highlights: [
-      {
-        title: "Concise AI Briefs",
-        description: "Distills lengthy reporting into clear, readable key points without fluff.",
-      },
-      {
-        title: "Organized Discovery",
-        description: "Browse stories by topic in a calm, structured interface.",
-      },
-      {
-        title: "Built for Readability",
-        description: "High-contrast typography and clean spacing designed for comfortable reading.",
-      },
-    ],
-    audience: [
-      "Busy professionals seeking quick daily updates",
-      "Readers who prefer structured, low-noise news",
-      "Anyone interested in AI-assisted news summarization",
-    ],
-    techStack: ["React", "TypeScript", "AI Summarization Workflows", "Responsive UI"],
-    statusLabel: "Sofotonic Product",
-  },
+  // {
+  //   slug: "estavo",
+  //   path: "/projects/estavo",
+  //   name: "ESTAVO",
+  //   category: "Real Estate Marketplace & Property Management Platform",
+  //   tagline: "Connecting property owners, tenants, agents, buyers, and sellers in one structured real estate platform.",
+  //   shortDesc:
+  //     "A real estate marketplace and property management platform built to streamline property listings, inquiries, and management workflows.",
+  //   overview:
+  //     "ESTAVO is a Sofotonic real estate platform built to bridge property discovery and day-to-day property management for everyone involved in the real estate lifecycle.",
+  //   purpose:
+  //     "Real estate workflows are often fragmented between listing portals and manual tenant or owner communication. ESTAVO unifies property discovery for buyers and renters with structured management tools for owners and agents.",
+  //   keyFeatures: [
+  //     "Structured property listings for sale and rent",
+  //     "Dedicated workflows for owners, tenants, agents, buyers, and sellers",
+  //     "Property search, filtering, and detailed property views",
+  //     "Tenant and property management coordination",
+  //     "Direct inquiry and communication pathways",
+  //     "Responsive interface for browsing on mobile and desktop",
+  //   ],
+  //   highlights: [
+  //     {
+  //       title: "For Buyers & Sellers",
+  //       description: "Clear property presentation, key specifications, and direct inquiry workflows.",
+  //     },
+  //     {
+  //       title: "For Owners & Tenants",
+  //       description: "Organized property records and streamlined communication for ongoing tenancy.",
+  //     },
+  //     {
+  //       title: "For Real Estate Agents",
+  //       description: "Centralized listing management and structured lead handling.",
+  //     },
+  //   ],
+  //   audience: [
+  //     "Property owners & landlords",
+  //     "Tenants & renters",
+  //     "Real estate agents & agencies",
+  //     "Property buyers & sellers",
+  //   ],
+  //   techStack: ["React", "TypeScript", "Modern Web Architecture", "Responsive UI"],
+  //   statusLabel: "Sofotonic Product",
+  // },
+  // {
+  //   slug: "sofomsg",
+  //   path: "/projects/sofomsg",
+  //   name: "Sofomsg",
+  //   category: "Privacy-Focused Secret Messaging Platform",
+  //   tagline: "Share password-protected text and voice messages via private links and QR codes.",
+  //   shortDesc:
+  //     "A privacy-focused secret messaging web platform for sending password-protected text and voice messages with shareable links and QR codes.",
+  //   overview:
+  //     "Sofomsg is a focused privacy utility from Sofotonic designed for sharing sensitive or personal messages without leaving them exposed in standard chat threads.",
+  //   purpose:
+  //     "Sometimes you need to share a confidential note, credential, or personal voice message with an extra layer of access control. Sofomsg lets senders protect text or voice messages with a password and share access via a clean link or QR code.",
+  //   keyFeatures: [
+  //     "Password-protected text message creation",
+  //     "Password-protected voice message recording and playback",
+  //     "Instant shareable private links",
+  //     "Built-in QR code generation for easy mobile sharing",
+  //     "Clean, distraction-free reading and listening experience",
+  //     "Privacy-first minimal user interface",
+  //   ],
+  //   highlights: [
+  //     {
+  //       title: "Text & Voice Protection",
+  //       description: "Lock both written notes and recorded voice messages behind a sender-defined password.",
+  //     },
+  //     {
+  //       title: "Links & QR Codes",
+  //       description: "Share protected messages across devices with a single link or scannable QR code.",
+  //     },
+  //     {
+  //       title: "Minimal & Fast",
+  //       description: "Focused interface with zero clutter so creating and opening messages takes seconds.",
+  //     },
+  //   ],
+  //   audience: [
+  //     "Individuals sharing private notes or voice messages",
+  //     "Teams exchanging sensitive one-time information",
+  //     "Users who want simple link- and QR-based message access",
+  //   ],
+  //   techStack: ["React", "TypeScript", "Web Audio API", "QR Code Generation"],
+  //   statusLabel: "Sofotonic Product",
+  // },
+  // {
+  //   slug: "sofotonic-brief",
+  //   path: "/projects/sofotonic-brief",
+  //   name: "Sofotonic Brief",
+  //   category: "News & AI-Based News Platform",
+  //   tagline: "Clear, concise news reading powered by AI-assisted summarization and structured topic feeds.",
+  //   shortDesc:
+  //     "A news and AI-based news platform designed to help readers stay informed with concise summaries and organized topic coverage.",
+  //   overview:
+  //     "Sofotonic Brief is Sofotonic's news and AI-assisted briefing platform built for readers who want clarity over information overload.",
+  //   purpose:
+  //     "Modern news feeds are noisy and time-consuming. Sofotonic Brief organizes current stories into clean, scannable briefs using AI-assisted summarization so readers can understand key developments quickly.",
+  //   keyFeatures: [
+  //     "AI-assisted concise news summaries",
+  //     "Clean, distraction-free reading layout",
+  //     "Structured news categories and topic browsing",
+  //     "Mobile-friendly card and article presentation",
+  //     "Fast, lightweight web reading experience",
+  //   ],
+  //   highlights: [
+  //     {
+  //       title: "Concise AI Briefs",
+  //       description: "Distills lengthy reporting into clear, readable key points without fluff.",
+  //     },
+  //     {
+  //       title: "Organized Discovery",
+  //       description: "Browse stories by topic in a calm, structured interface.",
+  //     },
+  //     {
+  //       title: "Built for Readability",
+  //       description: "High-contrast typography and clean spacing designed for comfortable reading.",
+  //     },
+  //   ],
+  //   audience: [
+  //     "Busy professionals seeking quick daily updates",
+  //     "Readers who prefer structured, low-noise news",
+  //     "Anyone interested in AI-assisted news summarization",
+  //   ],
+  //   techStack: ["React", "TypeScript", "AI Summarization Workflows", "Responsive UI"],
+  //   statusLabel: "Sofotonic Product",
+  // },
 ];
 
 export const HELP_FAQS: FaqItem[] = [

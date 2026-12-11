@@ -70,7 +70,7 @@ export default function Navbar() {
 
         <nav
           aria-label="Main navigation"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between gap-4"
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4 lg:py-6 flex items-center justify-between gap-4"
         >
           {/* Brand Logo */}
           <Link
